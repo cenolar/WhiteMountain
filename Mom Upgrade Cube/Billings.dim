@@ -1,0 +1,814 @@
+﻿<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="88a734bf-aff7-4762-98a5-954628efd24c" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>Sales</ID>
+  <Name>Billings</Name>
+  <CreatedTimestamp>2018-12-14T01:59:43.106667Z</CreatedTimestamp>
+  <LastSchemaUpdate>2024-06-07T21:18:44.323333Z</LastSchemaUpdate>
+  <Annotations>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramLayout</Name>
+      <Value>
+        <dds xmlns="">
+          <diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="MSDDS.Rectilinear" defaultlineroute="MSDDS.Rectilinear" version="7" nextobject="16" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="-1604" scrolltop="2699" gridx="150" gridy="150" marginx="5000" marginy="5000" zoom="100" x="24077" y="25215" backcolor="16777215" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="0" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="1" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}">
+            <font>
+              <ddsxmlobjectstreamwrapper binary="01000000900144420100065461686f6d61" />
+            </font>
+            <mouseicon>
+              <ddsxmlobjectstreamwrapper binary="6c74000000000000" />
+            </mouseicon>
+          </diagram>
+          <layoutmanager>
+            <ddsxmlobj />
+          </layoutmanager>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="FactSales" left="-350" top="-4498" logicalid="8" controlid="1" masterid="0" hint1="0" hint2="0" width="4471" height="18189" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000771100000d470000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dbo_FactSales" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="DimFreights" left="6043" top="0" logicalid="9" controlid="2" masterid="0" hint1="0" hint2="0" width="3149" height="2408" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e00004d0c000068090000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dbo_DimFreights" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline" left="3821" top="-295" logicalid="10" controlid="3" masterid="0" hint1="0" hint2="0" width="2522" height="799" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FactSales-DimFreights]" vartype="8" />
+                <property name="Virtual" value="0" vartype="11" />
+                <property name="VisibleAP" value="0" vartype="3" />
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="2" destid="1" sourceattachpoint="10" destattachpoint="31" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="6043" y="104" />
+              <point x="5082" y="104" />
+              <point x="5082" y="196" />
+              <point x="4121" y="196" />
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="DimReasons" left="12192" top="0" logicalid="11" controlid="4" masterid="0" hint1="0" hint2="0" width="3162" height="2077" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e00005a0c00001d080000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dbo_DimReasons" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline" left="3821" top="89" logicalid="12" controlid="5" masterid="0" hint1="0" hint2="0" width="8671" height="2057" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FactSales-DimReasons]" vartype="8" />
+                <property name="Virtual" value="0" vartype="11" />
+                <property name="VisibleAP" value="0" vartype="3" />
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="4" destid="1" sourceattachpoint="10" destattachpoint="37" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="12192" y="488" />
+              <point x="8157" y="488" />
+              <point x="8157" y="1846" />
+              <point x="4121" y="1846" />
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="DimTerms" left="0" top="0" logicalid="13" controlid="6" masterid="0" hint1="0" hint2="0" width="3043" height="2077" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000e30b00001d080000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dbo_DimTerms" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline" left="2743" top="89" logicalid="14" controlid="7" masterid="0" hint1="0" hint2="0" width="1678" height="1507" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FactSales-DimTerms]" vartype="8" />
+                <property name="Virtual" value="0" vartype="11" />
+                <property name="VisibleAP" value="0" vartype="3" />
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="6" destid="1" sourceattachpoint="11" destattachpoint="35" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="3043" y="488" />
+              <point x="3982" y="488" />
+              <point x="3982" y="1296" />
+              <point x="4121" y="1296" />
+            </connector>
+          </ddscontrol>
+        </dds>
+      </Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowFriendlyNames</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowRelationshipNames</Name>
+      <Value>false</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:UseDiagramDefaultLayout</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortLeft</Name>
+      <Value>-1604</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortTop</Name>
+      <Value>2699</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingLeft</Name>
+      <Value>-350</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingTop</Name>
+      <Value>-4498</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramZoom</Name>
+      <Value>100</Value>
+    </Annotation>
+  </Annotations>
+  <LastProcessed>2026-03-10T13:04:58.856667Z</LastProcessed>
+  <State>Processed</State>
+  <Source xsi:type="DataSourceViewBinding" dwd:design-time-name="dc5576e2-cfa6-40e0-8f6e-c9e406ffaf9d">
+    <DataSourceViewID>DW Sales</DataSourceViewID>
+  </Source>
+  <ErrorConfiguration dwd:design-time-name="a10ad044-826f-4f91-a3e9-b7a37bf0ca13">
+    <KeyNotFound>ReportAndStop</KeyNotFound>
+    <NullKeyNotAllowed>ReportAndStop</NullKeyNotAllowed>
+  </ErrorConfiguration>
+  <CurrentStorageMode>Molap</CurrentStorageMode>
+  <Language>1033</Language>
+  <Collation>Latin1_General_CI_AS</Collation>
+  <UnknownMemberName>Unknown</UnknownMemberName>
+  <Attributes>
+    <Attribute dwd:design-time-name="edd0ab00-0486-4fa5-ba60-b80bf8576d6c">
+      <ID>Inv H Line No</ID>
+      <Name>Inv H Line No</Name>
+      <Usage>Key</Usage>
+      <EstimatedCount>56351663</EstimatedCount>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="6f35c8af-c4f4-41a7-8528-255d9511d390">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="f01f307b-9afe-4e4f-b405-7e8e6b84b7c8">
+            <TableID>dbo_FactSales</TableID>
+            <ColumnID>InvHLineNo</ColumnID>
+          </Source>
+        </KeyColumn>
+        <KeyColumn dwd:design-time-name="b14377d8-a89c-4e30-8aea-e22d02f5f1df">
+          <DataType>WChar</DataType>
+          <DataSize>10</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="10f26057-c6f9-454c-bf89-2dd79eb540dd">
+            <TableID>dbo_FactSales</TableID>
+            <ColumnID>Style1</ColumnID>
+          </Source>
+        </KeyColumn>
+        <KeyColumn dwd:design-time-name="0b12b67c-a46e-48e7-97c6-1cce937f89de">
+          <DataType>WChar</DataType>
+          <DataSize>8</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="468456ad-107a-4cdc-8ce3-67f3d6e3c46e">
+            <TableID>dbo_FactSales</TableID>
+            <ColumnID>Style2</ColumnID>
+          </Source>
+        </KeyColumn>
+        <KeyColumn dwd:design-time-name="936b7ca5-507c-40a3-962a-ac40ef1bbb59">
+          <DataType>WChar</DataType>
+          <DataSize>6</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="ab8e1f0e-a12f-4ca3-b0f2-1cf5ade1ee7c">
+            <TableID>dbo_FactSales</TableID>
+            <ColumnID>StyleColor</ColumnID>
+          </Source>
+        </KeyColumn>
+        <KeyColumn dwd:design-time-name="472ddfb1-8bd1-415c-8306-10fa87c68453">
+          <DataType>WChar</DataType>
+          <DataSize>7</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="28afbadc-41ba-4639-bf8d-b27b22ef0342">
+            <TableID>dbo_FactSales</TableID>
+            <ColumnID>InvoiceNo</ColumnID>
+          </Source>
+        </KeyColumn>
+        <KeyColumn dwd:design-time-name="abe50f2f-00c9-42d7-a3b2-9958f2f71c65">
+          <DataType>WChar</DataType>
+          <DataSize>6</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="0192c249-5e0d-4196-be4f-a37bfa26e11a">
+            <TableID>dbo_FactSales</TableID>
+            <ColumnID>Size</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="cf08cfdd-afed-4799-bb5f-305d09d4a2cc">
+        <DataType>WChar</DataType>
+        <DataSize>7</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="8ec57e11-9580-4d08-a0d8-b36b54bb634a">
+          <TableID>dbo_FactSales</TableID>
+          <ColumnID>InvHLineNo</ColumnID>
+        </Source>
+      </NameColumn>
+      <AttributeRelationships>
+        <AttributeRelationship dwd:design-time-name="ac7a65b1-3cb4-4f8f-b20a-93f787327f4e">
+          <AttributeID>Reason Code</AttributeID>
+          <Name>Reason Code</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="63d98c21-016d-4f27-86a8-05cfa562a59c">
+          <AttributeID>Customer PO No</AttributeID>
+          <Name>Customer PO No</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="83c3f358-a448-4ff6-ba1f-14517bf078eb">
+          <AttributeID>Dating Date</AttributeID>
+          <Name>Dating Date</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="a9b3aa6e-289a-4162-b731-cbd08dbaf42e">
+          <AttributeID>Status Code</AttributeID>
+          <Name>Status Code</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="e4e5d7ae-ad70-42dd-9c0f-a46f1ca9e700">
+          <AttributeID>Selling Pack Qty</AttributeID>
+          <Name>Selling Pack Qty</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="a1f1886e-a9bc-42b1-abce-2afdcfa7a675">
+          <AttributeID>Invoice Date</AttributeID>
+          <Name>Invoice Date</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="a71942ff-3903-4500-8197-e361eb4fcdb7">
+          <AttributeID>Style1</AttributeID>
+          <Name>Style1</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="5af53e82-cc87-4394-ac68-4df9a1c095e4">
+          <AttributeID>Size Code</AttributeID>
+          <Name>Size Code</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="1e1e259c-701a-410f-90d7-8c30bafc9199">
+          <AttributeID>Invoice No</AttributeID>
+          <Name>Invoice No</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="43916b1b-3c6a-427f-893e-2c6bbaded51b">
+          <AttributeID>Size</AttributeID>
+          <Name>Size</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="40cb4dea-1e4c-4e8a-a76c-501ebc7d63e2">
+          <AttributeID>Units Per Pack</AttributeID>
+          <Name>Units Per Pack</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="fc3d45b0-a9dc-44e8-a74d-8cd5eac46bc0">
+          <AttributeID>Carrier No</AttributeID>
+          <Name>Carrier No</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="826e1395-db9a-450d-af22-e4e6bf8f84ad">
+          <AttributeID>Warehouse No</AttributeID>
+          <Name>Warehouse No</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="eb253929-9ca7-4f3a-bcee-5d3c069bb078">
+          <AttributeID>Terms Description</AttributeID>
+          <Name>Terms Description</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="ea027fc2-2863-4dac-a97c-21c6bef790ac">
+          <AttributeID>Reason Description</AttributeID>
+          <Name>Reason Description</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="7ccb3295-a7ba-4318-b6c3-4c555f6f468a">
+          <AttributeID>Terms Code</AttributeID>
+          <Name>Terms Code</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="f993c840-629a-4758-be91-a5fe35d66282">
+          <AttributeID>Coral Reef Flag</AttributeID>
+          <Name>Coral Reef Flag</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="5a73f8ec-ae2a-4209-abe2-d26e4761f058">
+          <AttributeID>Adjustment Flag</AttributeID>
+          <Name>Adjustment Flag</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="3749a145-d492-43d7-8cc6-89fd41541f4e">
+          <AttributeID>Free Goods Flag</AttributeID>
+          <Name>Free Goods Flag</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
+      <AttributeHierarchyVisible>false</AttributeHierarchyVisible>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="201e908f-b186-49ac-838b-90d63ad0b6ef">
+      <ID>Reason Code</ID>
+      <Name>Reason Code</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="a66b9bea-08d0-411f-8129-b34268d4631e">
+          <DataType>WChar</DataType>
+          <DataSize>2</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="3558e2c8-ba72-440d-b53e-2bb23e62b03f">
+            <TableID>dbo_FactSales</TableID>
+            <ColumnID>ReasonCode</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="a2d5ed4a-33c6-42af-b0d6-51fc53912b33">
+        <DataType>WChar</DataType>
+        <DataSize>2</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="d6d8e6ad-6d6e-421f-9921-435ed1f86cd1">
+          <TableID>dbo_FactSales</TableID>
+          <ColumnID>ReasonCode</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="2a03d444-b181-4472-b6de-ff9e29f075a4">
+      <ID>Customer PO No</ID>
+      <Name>Customer PO No</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="21f771d4-0cb3-4b3f-8a9e-0770d9d98ddc">
+          <DataType>WChar</DataType>
+          <DataSize>30</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="ef0cc23a-b390-4b8c-a376-3ec12ff7ad0a">
+            <TableID>dbo_FactSales</TableID>
+            <ColumnID>CustomerPONo</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="bfccd267-0315-4994-99d2-b180890d6bf8">
+        <DataType>WChar</DataType>
+        <DataSize>30</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="b9a01285-bee9-45a6-80b1-0cd4952a8d37">
+          <TableID>dbo_FactSales</TableID>
+          <ColumnID>CustomerPONo</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="50fab800-4d0d-4ff8-a4d2-136bf6a102c6">
+      <ID>Dating Date</ID>
+      <Name>Dating Date</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="0716ed23-cad2-42c9-b727-258d01e6284b">
+          <DataType>WChar</DataType>
+          <DataSize>50</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="a3a2ce94-e3cf-43db-b02d-99ad72e6b116">
+            <TableID>dbo_FactSales</TableID>
+            <ColumnID>DatingDate</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="02786d28-f489-4331-80a2-17c507de7c5d">
+        <DataType>WChar</DataType>
+        <DataSize>50</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="0b509a8d-6f52-48a5-851a-8a7fac0666f3">
+          <TableID>dbo_FactSales</TableID>
+          <ColumnID>DatingDate</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="4ba22c30-0e89-4f5d-bd04-45aaf8b6cec1">
+      <ID>Status Code</ID>
+      <Name>Status Code</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="f8fd0812-778a-42d2-bbf9-e9689efe6036">
+          <DataType>WChar</DataType>
+          <DataSize>2</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="65dbcc2d-b2fc-4d68-9c47-d16588fffe0d">
+            <TableID>dbo_FactSales</TableID>
+            <ColumnID>StatusCode</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="ed3ed7f5-0ddd-4abe-9603-e91fddc43b14">
+        <DataType>WChar</DataType>
+        <DataSize>2</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="dbcceee1-1c52-4474-a88e-45e9200827ee">
+          <TableID>dbo_FactSales</TableID>
+          <ColumnID>StatusCode</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+      <AttributeHierarchyVisible>false</AttributeHierarchyVisible>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="7a15c3ad-d683-47ef-952c-ba51a7791baf">
+      <ID>Selling Pack Qty</ID>
+      <Name>Selling Pack Qty</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="6f114e5c-2701-4176-875b-146c407406c8">
+          <DataType>Double</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="d1f65afb-e936-4829-8ef1-0ac64687e4ac">
+            <TableID>dbo_FactSales</TableID>
+            <ColumnID>SellingPackQty</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="6f757c62-d27d-49fb-95f1-c757ef9e1e8a">
+        <DataType>WChar</DataType>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="00cdf02d-b65e-4aed-b55c-97f7ffc2b7d2">
+          <TableID>dbo_FactSales</TableID>
+          <ColumnID>SellingPackQty</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+      <AttributeHierarchyVisible>false</AttributeHierarchyVisible>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="0a3dc439-b1b5-41fe-9346-0fa0f52b9602">
+      <ID>Invoice Date</ID>
+      <Name>Invoice Date</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="39c95468-8ecb-42ad-bfdc-65817b05e52d">
+          <DataType>WChar</DataType>
+          <DataSize>50</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="35d7061a-b4a6-4d76-b3a7-08114465f4ef">
+            <TableID>dbo_FactSales</TableID>
+            <ColumnID>InvoiceDate</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="2f351a1d-a077-4cf7-a5ab-67c733098a61">
+        <DataType>WChar</DataType>
+        <DataSize>50</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="bc97f7f2-54c4-4f24-98e4-345569923428">
+          <TableID>dbo_FactSales</TableID>
+          <ColumnID>InvoiceDate</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+      <AttributeHierarchyVisible>false</AttributeHierarchyVisible>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="12ffbb61-23b4-4d9f-a5ea-3bc27e25d64a">
+      <ID>Style1</ID>
+      <Name>Style1</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="af6523ff-21de-4162-9d4e-ece09319d715">
+          <DataType>WChar</DataType>
+          <DataSize>10</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="04e4f1f2-ab26-4d30-b346-8dcda3518fb9">
+            <TableID>dbo_FactSales</TableID>
+            <ColumnID>Style1</ColumnID>
+          </Source>
+        </KeyColumn>
+        <KeyColumn dwd:design-time-name="4bb8cac8-3276-41f4-9212-e9df668c1e6b">
+          <DataType>WChar</DataType>
+          <DataSize>8</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="35344c08-8ebc-4449-98f3-34266f314d8c">
+            <TableID>dbo_FactSales</TableID>
+            <ColumnID>Style2</ColumnID>
+          </Source>
+        </KeyColumn>
+        <KeyColumn dwd:design-time-name="fa3152d2-ddf7-488b-819b-60d6f63464ba">
+          <DataType>WChar</DataType>
+          <DataSize>6</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="eee625aa-7107-4950-9253-2ff4c2a6b1ca">
+            <TableID>dbo_FactSales</TableID>
+            <ColumnID>StyleColor</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="8c6df07c-f6e9-42c7-8e28-e9d8879bbae4">
+        <DataType>WChar</DataType>
+        <DataSize>10</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="7d7d4b4e-1fea-4f9b-a9a1-3a7fe6b2af4d">
+          <TableID>dbo_FactSales</TableID>
+          <ColumnID>Style1</ColumnID>
+        </Source>
+      </NameColumn>
+      <AttributeHierarchyVisible>false</AttributeHierarchyVisible>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="1a5615f3-db9f-47dc-bec9-ef8ddf87bf42">
+      <ID>Size Code</ID>
+      <Name>Size Code</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="5a1da2cc-3897-473c-aaac-89c2ca703f3f">
+          <DataType>WChar</DataType>
+          <DataSize>2</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="0a0e04ea-4215-4966-9563-c5dbd6a98bc0">
+            <TableID>dbo_FactSales</TableID>
+            <ColumnID>SizeCode</ColumnID>
+          </Source>
+        </KeyColumn>
+        <KeyColumn dwd:design-time-name="c9400d61-2a3d-45a1-81ae-a1a6e67a4a99">
+          <DataType>WChar</DataType>
+          <DataSize>2</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="a90dba4c-e923-4d44-9e21-f4869664c2d1">
+            <TableID>dbo_FactSales</TableID>
+            <ColumnID>SizePackCode</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="40e30427-c2a3-4d05-8951-a362c49d604d">
+        <DataType>WChar</DataType>
+        <DataSize>2</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="50e63952-83c7-47f8-afe3-637f2ea9bc78">
+          <TableID>dbo_FactSales</TableID>
+          <ColumnID>SizeCode</ColumnID>
+        </Source>
+      </NameColumn>
+      <AttributeHierarchyVisible>false</AttributeHierarchyVisible>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="b7364948-5f19-4501-936f-162e8558d705">
+      <ID>Invoice No</ID>
+      <Name>Invoice No</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="1785177f-de5c-48ff-b206-33cd7e24eb95">
+          <DataType>WChar</DataType>
+          <DataSize>7</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="aab02771-1594-44e3-8e14-8587184e4d2b">
+            <TableID>dbo_FactSales</TableID>
+            <ColumnID>InvoiceNo</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="53c21483-6c72-4e9b-80b7-5ff2f5752ad5">
+        <DataType>WChar</DataType>
+        <DataSize>7</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="0b38396c-970f-4b88-aea7-bbac0e032daa">
+          <TableID>dbo_FactSales</TableID>
+          <ColumnID>InvoiceNo</ColumnID>
+        </Source>
+      </NameColumn>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="5c44782d-5494-4be6-b23f-2a72eef505c6">
+      <ID>Size</ID>
+      <Name>Size</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="940573c5-8ed0-4961-a463-69269b0afbff">
+          <DataType>WChar</DataType>
+          <DataSize>6</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="95df5cb8-449f-4cf7-b216-447df088359d">
+            <TableID>dbo_FactSales</TableID>
+            <ColumnID>Size</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="e81bbe03-6768-4acb-bf01-9fd1ce39746b">
+        <DataType>WChar</DataType>
+        <DataSize>6</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="ff1fb1c6-392f-48ac-9039-e2704eefb07e">
+          <TableID>dbo_FactSales</TableID>
+          <ColumnID>Size</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+      <AttributeHierarchyVisible>false</AttributeHierarchyVisible>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="4619b4bf-faf6-44b6-9b7c-7d1a1f7254c5">
+      <ID>Units Per Pack</ID>
+      <Name>Units Per Pack</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="c356d557-b696-4ad1-a8e6-ce20f45c9b9c">
+          <DataType>Double</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="23ad7eac-9a2f-4508-9cd3-21684c517e69">
+            <TableID>dbo_FactSales</TableID>
+            <ColumnID>UnitsPerPack</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="7b76c6b8-75cb-4a06-bed6-c70cb8958048">
+        <DataType>WChar</DataType>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="16554807-8a1e-4f60-a8c1-96bdc619b006">
+          <TableID>dbo_FactSales</TableID>
+          <ColumnID>UnitsPerPack</ColumnID>
+        </Source>
+      </NameColumn>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="8ad67e22-6f18-425c-ac93-29676307d5f8">
+      <ID>Carrier No</ID>
+      <Name>Carrier No</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="d2838c78-6250-490e-9ec3-40ba101e6adb">
+          <DataType>WChar</DataType>
+          <DataSize>4</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="bedbd786-04a9-4538-8af3-18e37eb734df">
+            <TableID>dbo_FactSales</TableID>
+            <ColumnID>CarrierNo</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="d648ca3b-6acb-40dc-b8a7-43e72cab290b">
+        <DataType>WChar</DataType>
+        <DataSize>4</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="9b47ec8f-2ee3-47bf-8edc-402434abc918">
+          <TableID>dbo_FactSales</TableID>
+          <ColumnID>CarrierNo</ColumnID>
+        </Source>
+      </NameColumn>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="92d0cf39-4016-4642-b46f-8eb4e7d5f63b">
+      <ID>Warehouse No</ID>
+      <Name>Warehouse No</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="e5d0e915-fb20-402a-b48a-6646d683ceaf">
+          <DataType>WChar</DataType>
+          <DataSize>2</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="059afbff-832e-4556-991f-e618f5176f04">
+            <TableID>dbo_FactSales</TableID>
+            <ColumnID>WarehouseNo</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="223393d4-ffd4-4e1d-ac42-c0e803ab4a41">
+        <DataType>WChar</DataType>
+        <DataSize>2</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="f427225f-099e-4d33-bb35-889627ccf4f4">
+          <TableID>dbo_FactSales</TableID>
+          <ColumnID>WarehouseNo</ColumnID>
+        </Source>
+      </NameColumn>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="ce629cbc-cf45-4faf-b1a5-68156f33c332">
+      <ID>Terms Description</ID>
+      <Name>Terms Desc</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="8eed8568-e06a-403d-a818-a67d514243ce">
+          <DataType>WChar</DataType>
+          <DataSize>30</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="cba42f6e-bb72-4781-87e5-1dc3065c9320">
+            <TableID>dbo_DimTerms</TableID>
+            <ColumnID>TermsDescription</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="e37f570e-1f1e-4dfb-8a25-ec51fd59eb25">
+        <DataType>WChar</DataType>
+        <DataSize>30</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="cf180495-4d1f-4363-a148-f39727703640">
+          <TableID>dbo_DimTerms</TableID>
+          <ColumnID>TermsDescription</ColumnID>
+        </Source>
+      </NameColumn>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="4912b363-bc62-4261-b825-3f52d0ce2a75">
+      <ID>Reason Description</ID>
+      <Name>Reason Desc</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="d5cb18a2-da3e-4b44-8c6e-29d4226c62f9">
+          <DataType>WChar</DataType>
+          <DataSize>30</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="1d807c45-33b1-462e-9cec-6a2afde9cb32">
+            <TableID>dbo_DimReasons</TableID>
+            <ColumnID>ReasonDescription</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="947fb5fd-e86e-4d9d-bdea-329caa494bcd">
+        <DataType>WChar</DataType>
+        <DataSize>30</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="ee92e523-8400-4ec2-99ed-1ce87279b4e4">
+          <TableID>dbo_DimReasons</TableID>
+          <ColumnID>ReasonDescription</ColumnID>
+        </Source>
+      </NameColumn>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="f0df244c-5bf4-46b7-adec-ea584979f3ac">
+      <ID>Terms Code</ID>
+      <Name>Terms Code</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="162cd47d-f571-46fd-af9c-3b47377344f6">
+          <DataType>WChar</DataType>
+          <DataSize>3</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="63e44fa4-ed82-4526-9a48-564907c13639">
+            <TableID>dbo_FactSales</TableID>
+            <ColumnID>TermsCode</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="6b535835-69e3-4b31-9da1-dc06289c3ec3">
+        <DataType>WChar</DataType>
+        <DataSize>3</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="a994c0ed-443f-4b36-8379-78d1dee95e73">
+          <TableID>dbo_FactSales</TableID>
+          <ColumnID>TermsCode</ColumnID>
+        </Source>
+      </NameColumn>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="5819d87f-a3b7-45e8-821e-8116084e1b66">
+      <ID>Coral Reef Flag</ID>
+      <Name>Coral Reef Flag</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="cc806d2b-9357-4553-a38d-e37e546a7dfa">
+          <DataType>Boolean</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="de4b4a95-bb7e-45cf-b5fa-61ef87723f84">
+            <TableID>dbo_FactSales</TableID>
+            <ColumnID>CoralReefFlag</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="1f337a1b-a376-47ec-960a-404a5311dc54">
+        <DataType>WChar</DataType>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="b8a1a354-a7ed-435e-91e9-4622cdee72de">
+          <TableID>dbo_FactSales</TableID>
+          <ColumnID>CoralReefFlag</ColumnID>
+        </Source>
+      </NameColumn>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="19160a0b-bbfe-4133-8965-78ce73eb09e7">
+      <ID>Adjustment Flag</ID>
+      <Name>Adjustment Flag</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="229e8c5c-44b6-46b8-9fd8-c4e8089dcf01">
+          <DataType>Boolean</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="fb510bf0-53d6-44c9-b404-31afe968cf41">
+            <TableID>dbo_FactSales</TableID>
+            <ColumnID>AdjustmentFlag</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="efed8b70-5db2-4628-82ff-ced6c9866c4a">
+        <DataType>WChar</DataType>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="f9dcd88d-f225-49d4-a3c6-801ede5383b9">
+          <TableID>dbo_FactSales</TableID>
+          <ColumnID>AdjustmentFlag</ColumnID>
+        </Source>
+      </NameColumn>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="4268e6f7-25f4-4ba1-b188-f604a611797f">
+      <ID>Free Goods Flag</ID>
+      <Name>Free Goods Flag</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="b171dffd-6281-4e07-afeb-eff731f87606">
+          <DataType>Boolean</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="011da664-cf05-43d7-8356-5f2be4bc8990">
+            <TableID>dbo_FactSales</TableID>
+            <ColumnID>FreeGoodsFlag</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="e6e5127e-5346-4f06-9822-6199ded23aae">
+        <DataType>WChar</DataType>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="e77ee4a6-83ce-4e3c-a678-3c1fb6fbad45">
+          <TableID>dbo_FactSales</TableID>
+          <ColumnID>FreeGoodsFlag</ColumnID>
+        </Source>
+      </NameColumn>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+  </Attributes>
+  <ProactiveCaching dwd:design-time-name="e436cb44-fcdd-4b13-98bb-ae4b7eb400d3">
+    <SilenceInterval>-PT1S</SilenceInterval>
+    <Latency>-PT1S</Latency>
+    <SilenceOverrideInterval>-PT1S</SilenceOverrideInterval>
+    <ForceRebuildInterval>-PT1S</ForceRebuildInterval>
+    <Source xsi:type="ProactiveCachingInheritedBinding" dwd:design-time-name="64cdcf15-c165-423c-b324-2c1261c616d3" />
+  </ProactiveCaching>
+  <ddl300:StringStoresCompatibilityLevel>1100</ddl300:StringStoresCompatibilityLevel>
+  <ddl300:CurrentStringStoresCompatibilityLevel>1100</ddl300:CurrentStringStoresCompatibilityLevel>
+  <ddl300:ProcessingState>Unprocessed</ddl300:ProcessingState>
+</Dimension>

@@ -1,0 +1,230 @@
+﻿<Cube xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="92644086-40ca-4517-8e8c-e9df0933cdb3" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>Sales</ID>
+  <MeasureGroups>
+    <MeasureGroup>
+      <ID>Fact Sales</ID>
+      <Partitions>
+        <Partition dwd:design-time-name="9baa2959-1263-4efb-a504-212213a4c724">
+          <ID>Fact Sales</ID>
+          <Name>Fact Sales</Name>
+          <CreatedTimestamp>2018-12-14T01:24:51.426667Z</CreatedTimestamp>
+          <LastSchemaUpdate>2024-06-07T21:18:47.166667Z</LastSchemaUpdate>
+          <LastProcessed>2026-03-10T15:12:54.543333Z</LastProcessed>
+          <State>Processed</State>
+          <Source xsi:type="DsvTableBinding" dwd:design-time-name="2c9eb804-2e57-4472-8277-d6775c08b265">
+            <DataSourceViewID>DW Sales</DataSourceViewID>
+            <TableID>dbo_FactSales</TableID>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <CurrentStorageMode>Molap</CurrentStorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <ProactiveCaching dwd:design-time-name="fa5d4842-d7ff-4720-9bf4-1e71402b20cb">
+            <SilenceInterval>-PT1S</SilenceInterval>
+            <Latency>-PT1S</Latency>
+            <SilenceOverrideInterval>-PT1S</SilenceOverrideInterval>
+            <ForceRebuildInterval>-PT1S</ForceRebuildInterval>
+            <Source xsi:type="ProactiveCachingInheritedBinding" dwd:design-time-name="fa18ed7e-2696-40b9-ae4d-6dd58ea80446" />
+          </ProactiveCaching>
+          <EstimatedSize>2458292404</EstimatedSize>
+          <EstimatedRows>56353370</EstimatedRows>
+        </Partition>
+      </Partitions>
+    </MeasureGroup>
+    <MeasureGroup>
+      <ID>Fact Orders</ID>
+      <Partitions>
+        <Partition dwd:design-time-name="58bfdbcf-b6b1-457b-a9a2-563fe1b44e02">
+          <ID>Fact Orders</ID>
+          <Name>Fact Orders</Name>
+          <CreatedTimestamp>2018-12-17T12:02:10.76Z</CreatedTimestamp>
+          <LastSchemaUpdate>2024-06-07T21:18:47.353333Z</LastSchemaUpdate>
+          <LastProcessed>2026-03-10T14:02:26.783333Z</LastProcessed>
+          <State>Processed</State>
+          <Source xsi:type="DsvTableBinding" dwd:design-time-name="c734baee-8906-405e-9e21-90bd68890e65">
+            <DataSourceViewID>DW Sales</DataSourceViewID>
+            <TableID>dbo_FactOrders</TableID>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <CurrentStorageMode>Molap</CurrentStorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <ProactiveCaching dwd:design-time-name="65375d92-f884-4e27-ab0a-1ba220ee2b4e">
+            <SilenceInterval>-PT1S</SilenceInterval>
+            <Latency>-PT1S</Latency>
+            <SilenceOverrideInterval>-PT1S</SilenceOverrideInterval>
+            <ForceRebuildInterval>-PT1S</ForceRebuildInterval>
+            <Source xsi:type="ProactiveCachingInheritedBinding" dwd:design-time-name="7e2a041c-bef8-4da8-8315-d708aa4c926c" />
+          </ProactiveCaching>
+          <EstimatedSize>7377218</EstimatedSize>
+        </Partition>
+      </Partitions>
+    </MeasureGroup>
+    <MeasureGroup>
+      <ID>Fact Bookings</ID>
+      <Partitions>
+        <Partition dwd:design-time-name="2e6fbad2-1454-459a-908a-49dc46210373">
+          <ID>Fact Bookings</ID>
+          <Name>Fact Bookings</Name>
+          <CreatedTimestamp>2018-12-26T12:49:48.893333Z</CreatedTimestamp>
+          <LastSchemaUpdate>2024-06-07T21:18:47.416667Z</LastSchemaUpdate>
+          <LastProcessed>2026-03-10T14:02:10.006667Z</LastProcessed>
+          <State>Processed</State>
+          <Source xsi:type="DsvTableBinding" dwd:design-time-name="97f5e634-05e0-4e14-aeaf-6d9b759487c7">
+            <DataSourceViewID>DW Sales</DataSourceViewID>
+            <TableID>dbo_FactBookings</TableID>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <CurrentStorageMode>Molap</CurrentStorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <ProactiveCaching dwd:design-time-name="6bdfc067-3e72-4dd0-b0db-6bb8836cc9d5">
+            <SilenceInterval>-PT1S</SilenceInterval>
+            <Latency>-PT1S</Latency>
+            <SilenceOverrideInterval>-PT1S</SilenceOverrideInterval>
+            <ForceRebuildInterval>-PT1S</ForceRebuildInterval>
+            <Source xsi:type="ProactiveCachingInheritedBinding" dwd:design-time-name="c892ca9b-d4ba-4d8a-8482-f956f968c395" />
+          </ProactiveCaching>
+          <EstimatedSize>1791891610</EstimatedSize>
+        </Partition>
+      </Partitions>
+    </MeasureGroup>
+    <MeasureGroup>
+      <ID>Fact Purchase Orders</ID>
+      <Partitions>
+        <Partition dwd:design-time-name="dac91ea3-093f-4769-bdda-18219974fee2">
+          <ID>Fact Purchase Orders</ID>
+          <Name>Fact Purchase Orders</Name>
+          <CreatedTimestamp>2019-04-17T21:56:13.876667Z</CreatedTimestamp>
+          <LastSchemaUpdate>2024-06-07T21:18:47.573333Z</LastSchemaUpdate>
+          <LastProcessed>2026-03-10T15:12:56.483333Z</LastProcessed>
+          <State>Processed</State>
+          <Source xsi:type="DsvTableBinding" dwd:design-time-name="4c887a7f-9c15-4b27-87e1-41b8a49a2f6a">
+            <DataSourceViewID>DW Sales</DataSourceViewID>
+            <TableID>dbo_FactPurchaseOrders</TableID>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <CurrentStorageMode>Molap</CurrentStorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <ProactiveCaching dwd:design-time-name="4b2f1272-da80-487f-8d0f-9fa0b42680cd">
+            <SilenceInterval>-PT1S</SilenceInterval>
+            <Latency>-PT1S</Latency>
+            <SilenceOverrideInterval>-PT1S</SilenceOverrideInterval>
+            <ForceRebuildInterval>-PT1S</ForceRebuildInterval>
+            <Source xsi:type="ProactiveCachingInheritedBinding" dwd:design-time-name="336b05c4-461c-48d3-8adc-06f9a96bfcc9" />
+          </ProactiveCaching>
+          <EstimatedSize>1726547</EstimatedSize>
+        </Partition>
+      </Partitions>
+    </MeasureGroup>
+    <MeasureGroup>
+      <ID>Fact Budget</ID>
+      <Partitions>
+        <Partition dwd:design-time-name="acc8a014-1db1-4f29-a76f-0bb575fd5173">
+          <ID>Fact Budget</ID>
+          <Name>Fact Budget</Name>
+          <CreatedTimestamp>2019-04-17T21:56:13.91Z</CreatedTimestamp>
+          <LastSchemaUpdate>2024-06-07T21:18:47.683333Z</LastSchemaUpdate>
+          <LastProcessed>2026-03-10T14:15:05.093333Z</LastProcessed>
+          <State>Processed</State>
+          <Source xsi:type="DsvTableBinding" dwd:design-time-name="e56e90c7-39aa-4a71-a709-6a746657f0db">
+            <DataSourceViewID>DW Sales</DataSourceViewID>
+            <TableID>dbo_FactBudget</TableID>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <CurrentStorageMode>Molap</CurrentStorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <ProactiveCaching dwd:design-time-name="d0fb46f5-35b1-4559-9d41-905887df7258">
+            <SilenceInterval>-PT1S</SilenceInterval>
+            <Latency>-PT1S</Latency>
+            <SilenceOverrideInterval>-PT1S</SilenceOverrideInterval>
+            <ForceRebuildInterval>-PT1S</ForceRebuildInterval>
+            <Source xsi:type="ProactiveCachingInheritedBinding" dwd:design-time-name="e75ca14a-92e0-4f72-8f11-f96290f79fc0" />
+          </ProactiveCaching>
+          <EstimatedSize>7966</EstimatedSize>
+        </Partition>
+      </Partitions>
+    </MeasureGroup>
+    <MeasureGroup>
+      <ID>Fact Receiving</ID>
+      <Partitions>
+        <Partition dwd:design-time-name="8cd5ae8c-b0f4-43a2-950c-a5624f2f3bc8">
+          <ID>Fact Receiving</ID>
+          <Name>Fact Receiving</Name>
+          <CreatedTimestamp>2019-04-17T21:56:14.036667Z</CreatedTimestamp>
+          <LastSchemaUpdate>2024-06-07T21:18:47.76Z</LastSchemaUpdate>
+          <LastProcessed>2026-03-10T14:03:18.643333Z</LastProcessed>
+          <State>Processed</State>
+          <Source xsi:type="DsvTableBinding" dwd:design-time-name="7134aba6-bbbc-4bcf-9f3e-8a78529efa7d">
+            <DataSourceViewID>DW Sales</DataSourceViewID>
+            <TableID>dbo_FactReceiving</TableID>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <CurrentStorageMode>Molap</CurrentStorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <ProactiveCaching dwd:design-time-name="416cb91a-4c30-457d-bafb-15dc6eb10aa6">
+            <SilenceInterval>-PT1S</SilenceInterval>
+            <Latency>-PT1S</Latency>
+            <SilenceOverrideInterval>-PT1S</SilenceOverrideInterval>
+            <ForceRebuildInterval>-PT1S</ForceRebuildInterval>
+            <Source xsi:type="ProactiveCachingInheritedBinding" dwd:design-time-name="169839e4-da01-4970-aa97-eac225afae0f" />
+          </ProactiveCaching>
+          <EstimatedSize>51322029</EstimatedSize>
+        </Partition>
+      </Partitions>
+    </MeasureGroup>
+    <MeasureGroup>
+      <ID>Fact Inventory</ID>
+      <Partitions>
+        <Partition dwd:design-time-name="9a03991a-0f8f-4f49-8645-0e0c88bb56d3">
+          <ID>Fact Inventory</ID>
+          <Name>Fact Inventory</Name>
+          <CreatedTimestamp>2019-06-18T10:14:13.993333Z</CreatedTimestamp>
+          <LastSchemaUpdate>2024-06-07T21:18:47.806667Z</LastSchemaUpdate>
+          <LastProcessed>2026-03-10T14:02:40.92Z</LastProcessed>
+          <State>Processed</State>
+          <Source xsi:type="DsvTableBinding" dwd:design-time-name="f3f816b6-9e81-4097-be3e-eed2934ba1cd">
+            <DataSourceViewID>DW Sales</DataSourceViewID>
+            <TableID>dbo_FactInventory</TableID>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <CurrentStorageMode>Molap</CurrentStorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <ProactiveCaching dwd:design-time-name="679ccc72-68a9-4b82-9522-41f756b0a4c9">
+            <SilenceInterval>-PT1S</SilenceInterval>
+            <Latency>-PT1S</Latency>
+            <SilenceOverrideInterval>-PT1S</SilenceOverrideInterval>
+            <ForceRebuildInterval>-PT1S</ForceRebuildInterval>
+            <Source xsi:type="ProactiveCachingInheritedBinding" dwd:design-time-name="f323daf1-ce99-4189-8aca-0dee070b3dde" />
+          </ProactiveCaching>
+          <EstimatedSize>14560275</EstimatedSize>
+        </Partition>
+      </Partitions>
+    </MeasureGroup>
+    <MeasureGroup>
+      <ID>Fact Picking</ID>
+      <Partitions>
+        <Partition dwd:design-time-name="d5c100fd-31ce-4135-9713-3180ed41026c">
+          <ID>Fact Picking</ID>
+          <Name>Fact Picking</Name>
+          <CreatedTimestamp>2022-01-29T14:35:40.583333Z</CreatedTimestamp>
+          <LastSchemaUpdate>2024-06-07T21:18:47.853333Z</LastSchemaUpdate>
+          <LastProcessed>2026-03-10T14:15:05.036667Z</LastProcessed>
+          <State>Processed</State>
+          <Source xsi:type="DsvTableBinding" dwd:design-time-name="9c8c520a-5f02-43cf-b186-a42cc425e42c">
+            <DataSourceViewID>DW Sales</DataSourceViewID>
+            <TableID>dbo_FactPicking</TableID>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <CurrentStorageMode>Molap</CurrentStorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <ProactiveCaching dwd:design-time-name="a8df690d-03b8-4ea8-88b4-fbc5bc6c1874">
+            <SilenceInterval>-PT1S</SilenceInterval>
+            <Latency>-PT1S</Latency>
+            <SilenceOverrideInterval>-PT1S</SilenceOverrideInterval>
+            <ForceRebuildInterval>-PT1S</ForceRebuildInterval>
+            <Source xsi:type="ProactiveCachingInheritedBinding" dwd:design-time-name="d3444305-057e-409a-9853-2c76f663dd0f" />
+          </ProactiveCaching>
+          <EstimatedSize>641199263</EstimatedSize>
+        </Partition>
+      </Partitions>
+    </MeasureGroup>
+  </MeasureGroups>
+</Cube>
