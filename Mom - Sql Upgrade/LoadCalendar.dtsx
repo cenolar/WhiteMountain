@@ -1,0 +1,817 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/17/2018 4:42:44 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="SURFACEBOOK2"
+  DTS:CreatorName="SURFACEBOOK2\cenol"
+  DTS:DTSID="{59DFB011-F69A-4544-BAB5-18C34035082E}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="15.0.2000.180"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="LoadCalendar"
+  DTS:PackageType="5"
+  DTS:VersionBuild="4"
+  DTS:VersionGUID="{DD792706-AD25-4E06-8434-38717CC97AA8}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Excel Connection Manager 1]"
+      DTS:CreationName="EXCEL+"
+      DTS:DTSID="{45322863-5A7B-43A1-AFDC-81EA98878B91}"
+      DTS:ObjectName="Excel Connection Manager 1">
+      <DTS:ObjectData>
+        <ConnectionManager
+          ConnectionString="ExcelFilePath=\\WM-BOS-PYRSQL01\uploads\Calendar.xlsx;FormatType=Auto;Recalculate=False;DateTimeFormat=;RetainSameConnection=True;"
+          ConnectByProxy="False" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Data Flow Task"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{EC71B404-1D21-4049-9FCD-6E634731BF7A}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Data Flow Task"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Data Flow Task\Excel Source Plus"
+              componentClassID="Microsoft.ManagedComponentHost"
+              contactInfo="Extracts data from Excel worksheet.; COZYROC LLC; SSIS+; © 2006-2018 COZYROC LLC; All Rights Reserved; http://www.cozyroc.com/;0"
+              description="Extracts data from Excel worksheet."
+              name="Excel Source Plus"
+              usesDispositions="true">
+              <properties>
+                <property
+                  dataType="System.Null"
+                  name="ComponentObject"
+                  typeConverter="NOTBROWSABLE" />
+                <property
+                  dataType="System.String"
+                  description="Source Excel worksheet."
+                  expressionType="Notify"
+                  name="Worksheet"
+                  typeConverter="CozyRoc.SqlServer.SSIS.TableEditor">Sheet1</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies first row contains column names."
+                  name="FirstRowHasColumnName">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies source worksheet region."
+                  expressionType="Notify"
+                  name="Region">1, 1, -1, -1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies output type."
+                  name="OutputType"
+                  typeConverter="CozyRoc.SqlServer.SSIS.ExcelSource+OutputTypes">0</property>
+                <property
+                  dataType="System.String"
+                  name="UserComponentTypeName">CozyRoc.ExcelSource</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Data Flow Task\Excel Source Plus.Connections[EXCEL+]"
+                  connectionManagerID="Package.ConnectionManagers[Excel Connection Manager 1]"
+                  connectionManagerRefId="Package.ConnectionManagers[Excel Connection Manager 1]"
+                  description="COZYROC Excel Connection Manager"
+                  name="EXCEL+" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output]"
+                  name="Excel Source Plus Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].Columns[Date]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].ExternalColumns[Date]"
+                      length="250"
+                      lineageId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].Columns[Date]"
+                      name="Date"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].Columns[Day_of_Yr]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].ExternalColumns[Day_of_Yr]"
+                      length="250"
+                      lineageId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].Columns[Day_of_Yr]"
+                      name="Day_of_Yr"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].Columns[Fiscal Per]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].ExternalColumns[Fiscal Per]"
+                      length="250"
+                      lineageId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].Columns[Fiscal Per]"
+                      name="Fiscal Per"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].Columns[Fiscal_Qtr]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].ExternalColumns[Fiscal_Qtr]"
+                      length="250"
+                      lineageId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].Columns[Fiscal_Qtr]"
+                      name="Fiscal_Qtr"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].Columns[Fiscal Year]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].ExternalColumns[Fiscal Year]"
+                      length="250"
+                      lineageId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].Columns[Fiscal Year]"
+                      name="Fiscal Year"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].Columns[Year]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].ExternalColumns[Year]"
+                      length="250"
+                      lineageId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].Columns[Year]"
+                      name="Year"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].Columns[Qtr_of_Yr]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].ExternalColumns[Qtr_of_Yr]"
+                      length="250"
+                      lineageId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].Columns[Qtr_of_Yr]"
+                      name="Qtr_of_Yr"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].Columns[Month]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].ExternalColumns[Month]"
+                      length="250"
+                      lineageId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].Columns[Month]"
+                      name="Month"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].Columns[Mnth_of_Yr]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].ExternalColumns[Mnth_of_Yr]"
+                      length="250"
+                      lineageId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].Columns[Mnth_of_Yr]"
+                      name="Mnth_of_Yr"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].Columns[Month_Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].ExternalColumns[Month_Name]"
+                      length="250"
+                      lineageId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].Columns[Month_Name]"
+                      name="Month_Name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].Columns[Mnth_of_Yr_Long]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].ExternalColumns[Mnth_of_Yr_Long]"
+                      length="250"
+                      lineageId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].Columns[Mnth_of_Yr_Long]"
+                      name="Mnth_of_Yr_Long"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].Columns[Column12]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].ExternalColumns[Column12]"
+                      length="250"
+                      lineageId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].Columns[Column12]"
+                      name="Column12"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].ExternalColumns[Date]"
+                      dataType="wstr"
+                      length="250"
+                      name="Date" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].ExternalColumns[Day_of_Yr]"
+                      dataType="wstr"
+                      length="250"
+                      name="Day_of_Yr" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].ExternalColumns[Fiscal Per]"
+                      dataType="wstr"
+                      length="250"
+                      name="Fiscal Per" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].ExternalColumns[Fiscal_Qtr]"
+                      dataType="wstr"
+                      length="250"
+                      name="Fiscal_Qtr" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].ExternalColumns[Fiscal Year]"
+                      dataType="wstr"
+                      length="250"
+                      name="Fiscal Year" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].ExternalColumns[Year]"
+                      dataType="wstr"
+                      length="250"
+                      name="Year" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].ExternalColumns[Qtr_of_Yr]"
+                      dataType="wstr"
+                      length="250"
+                      name="Qtr_of_Yr" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].ExternalColumns[Month]"
+                      dataType="wstr"
+                      length="250"
+                      name="Month" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].ExternalColumns[Mnth_of_Yr]"
+                      dataType="wstr"
+                      length="250"
+                      name="Mnth_of_Yr" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].ExternalColumns[Month_Name]"
+                      dataType="wstr"
+                      length="250"
+                      name="Month_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].ExternalColumns[Mnth_of_Yr_Long]"
+                      dataType="wstr"
+                      length="250"
+                      name="Mnth_of_Yr_Long" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].ExternalColumns[Column12]"
+                      dataType="wstr"
+                      length="250"
+                      name="Column12" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Error Output]"
+                  isErrorOut="true"
+                  name="Excel Source Plus Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Error Output].Columns[Date]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="250"
+                      lineageId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Error Output].Columns[Date]"
+                      name="Date"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Error Output].Columns[Day_of_Yr]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="250"
+                      lineageId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Error Output].Columns[Day_of_Yr]"
+                      name="Day_of_Yr"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Error Output].Columns[Fiscal Per]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="250"
+                      lineageId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Error Output].Columns[Fiscal Per]"
+                      name="Fiscal Per"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Error Output].Columns[Fiscal_Qtr]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="250"
+                      lineageId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Error Output].Columns[Fiscal_Qtr]"
+                      name="Fiscal_Qtr"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Error Output].Columns[Fiscal Year]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="250"
+                      lineageId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Error Output].Columns[Fiscal Year]"
+                      name="Fiscal Year"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Error Output].Columns[Year]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="250"
+                      lineageId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Error Output].Columns[Year]"
+                      name="Year"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Error Output].Columns[Qtr_of_Yr]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="250"
+                      lineageId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Error Output].Columns[Qtr_of_Yr]"
+                      name="Qtr_of_Yr"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Error Output].Columns[Month]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="250"
+                      lineageId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Error Output].Columns[Month]"
+                      name="Month"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Error Output].Columns[Mnth_of_Yr]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="250"
+                      lineageId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Error Output].Columns[Mnth_of_Yr]"
+                      name="Mnth_of_Yr"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Error Output].Columns[Month_Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="250"
+                      lineageId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Error Output].Columns[Month_Name]"
+                      name="Month_Name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Error Output].Columns[Mnth_of_Yr_Long]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="250"
+                      lineageId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Error Output].Columns[Mnth_of_Yr_Long]"
+                      name="Mnth_of_Yr_Long"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Error Output].Columns[Column12]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="250"
+                      lineageId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Error Output].Columns[Column12]"
+                      name="Column12"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Data Flow Task\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[tmpCalendar]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Data Flow Task\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="{69E26306-4194-4522-AFAC-84C61C8BCC29}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[DWSales BIUser]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Date]"
+                      cachedDataType="wstr"
+                      cachedLength="250"
+                      cachedName="Date"
+                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Date]"
+                      lineageId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].Columns[Date]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Day_of_Yr]"
+                      cachedDataType="wstr"
+                      cachedLength="250"
+                      cachedName="Day_of_Yr"
+                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Day_of_Yr]"
+                      lineageId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].Columns[Day_of_Yr]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Fiscal Per]"
+                      cachedDataType="wstr"
+                      cachedLength="250"
+                      cachedName="Fiscal Per"
+                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Fiscal Per]"
+                      lineageId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].Columns[Fiscal Per]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Fiscal_Qtr]"
+                      cachedDataType="wstr"
+                      cachedLength="250"
+                      cachedName="Fiscal_Qtr"
+                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Fiscal_Qtr]"
+                      lineageId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].Columns[Fiscal_Qtr]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Fiscal Year]"
+                      cachedDataType="wstr"
+                      cachedLength="250"
+                      cachedName="Fiscal Year"
+                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Fiscal Year]"
+                      lineageId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].Columns[Fiscal Year]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Year]"
+                      cachedDataType="wstr"
+                      cachedLength="250"
+                      cachedName="Year"
+                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Year]"
+                      lineageId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].Columns[Year]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Qtr_of_Yr]"
+                      cachedDataType="wstr"
+                      cachedLength="250"
+                      cachedName="Qtr_of_Yr"
+                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Qtr_of_Yr]"
+                      lineageId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].Columns[Qtr_of_Yr]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Month]"
+                      cachedDataType="wstr"
+                      cachedLength="250"
+                      cachedName="Month"
+                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Month]"
+                      lineageId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].Columns[Month]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Mnth_of_Yr]"
+                      cachedDataType="wstr"
+                      cachedLength="250"
+                      cachedName="Mnth_of_Yr"
+                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Mnth_of_Yr]"
+                      lineageId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].Columns[Mnth_of_Yr]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Month_Name]"
+                      cachedDataType="wstr"
+                      cachedLength="250"
+                      cachedName="Month_Name"
+                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Month_Name]"
+                      lineageId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].Columns[Month_Name]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Mnth_of_Yr_Long]"
+                      cachedDataType="wstr"
+                      cachedLength="250"
+                      cachedName="Mnth_of_Yr_Long"
+                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Mnth_of_Yr_Long]"
+                      lineageId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].Columns[Mnth_of_Yr_Long]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Column12]"
+                      cachedDataType="wstr"
+                      cachedLength="250"
+                      cachedName="Column12"
+                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Column12]"
+                      lineageId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output].Columns[Column12]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Date]"
+                      dataType="wstr"
+                      length="250"
+                      name="Date" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Day_of_Yr]"
+                      dataType="wstr"
+                      length="250"
+                      name="Day_of_Yr" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Fiscal Per]"
+                      dataType="wstr"
+                      length="250"
+                      name="Fiscal Per" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Fiscal_Qtr]"
+                      dataType="wstr"
+                      length="250"
+                      name="Fiscal_Qtr" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Fiscal Year]"
+                      dataType="wstr"
+                      length="250"
+                      name="Fiscal Year" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Year]"
+                      dataType="wstr"
+                      length="250"
+                      name="Year" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Qtr_of_Yr]"
+                      dataType="wstr"
+                      length="250"
+                      name="Qtr_of_Yr" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Month]"
+                      dataType="wstr"
+                      length="250"
+                      name="Month" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Mnth_of_Yr]"
+                      dataType="wstr"
+                      length="250"
+                      name="Mnth_of_Yr" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Month_Name]"
+                      dataType="wstr"
+                      length="250"
+                      name="Month_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Mnth_of_Yr_Long]"
+                      dataType="wstr"
+                      length="250"
+                      name="Mnth_of_Yr_Long" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Column12]"
+                      dataType="wstr"
+                      length="250"
+                      name="Column12" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Data Flow Task\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Data Flow Task.Paths[Excel Source Plus Output]"
+              endId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Excel Source Plus Output"
+              startId="Package\Data Flow Task\Excel Source Plus.Outputs[Excel Source Plus Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Execute SQL Task"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{B3DE2668-97A2-4696-BB7F-AE862A06AA98}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Execute SQL Task"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{69E26306-4194-4522-AFAC-84C61C8BCC29}"
+          SQLTask:SqlStatementSource="truncate Table DimTime&#xA;&#xA;INSERT INTO [dbo].[DimTime]&#xA;           ([DayKey]&#xA;&#x9;&#x9;   ,DayDescription&#xA;           ,[DayNumberInYear]&#xA;           ,[MonthKey]&#xA;          ,[QuarterKey]&#xA;&#x9;&#x9;  ,QuarterDescription&#xA;           ,[YearDescription]&#xA;       --  , [DayNumberInQuarter]&#xA;&#x9;&#x9; ,[MonthShortName]&#xA;&#x9;&#x9; ,[MonthLongName]&#xA;&#x9;&#x9; )&#xA;SELECT replace([Date], '-', '')&#xA;,[Date]&#xA;      ,[Day_of_Yr]&#xA;      ,[Fiscal Per]&#xA;      ,[Fiscal_Qtr]&#xA;&#x9;  ,case &#xA;&#x9;&#x9;when [Fiscal_Qtr] like '%Q1' then 'Qtr 1'&#xA;&#x9;&#x9;when [Fiscal_Qtr] like '%Q2' then 'Qtr 2'&#xA;&#x9;&#x9;when [Fiscal_Qtr] like '%Q3' then 'Qtr 3'&#xA;&#x9;&#x9;when [Fiscal_Qtr] like '%Q4' then 'Qtr 4'&#xA;&#x9;end&#xA;      ,[Fiscal Year]&#xA;   --   ,[Qtr_of_Yr]&#xA;    ,[Month_Name]&#xA;      ,[Mnth_of_Yr_Long]&#xA;  FROM [dbo].[tmpCalendar]&#xA;GO&#xA;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{6AE7AE46-1B3E-46A7-920E-A2F7AB8D16F4}"
+      DTS:From="Package\Data Flow Task"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Execute SQL Task" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="152,42"
+          Id="Package\Data Flow Task"
+          TopLeft="128,29.25" />
+        <NodeLayout
+          Size="164,42"
+          Id="Package\Execute SQL Task"
+          TopLeft="135.25,111.75" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="203.75,71.25">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="13.25,40.5"
+              Start="0,0"
+              End="13.25,33">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.25" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.25"
+                    Point2="0,20.25"
+                    Point3="4,20.25" />
+                  <mssgle:LineSegment
+                    End="9.25,20.25" />
+                  <mssgle:CubicBezierSegment
+                    Point1="9.25,20.25"
+                    Point2="13.25,20.25"
+                    Point3="13.25,24.25" />
+                  <mssgle:LineSegment
+                    End="13.25,33" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Data Flow Task">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="161,42"
+          Id="Package\Data Flow Task\Excel Source Plus"
+          TopLeft="155.75,30.75" />
+        <NodeLayout
+          Size="171,42"
+          Id="Package\Data Flow Task\OLE DB Destination"
+          TopLeft="174,116" />
+        <EdgeLayout
+          Id="Package\Data Flow Task.Paths[Excel Source Plus Output]"
+          TopLeft="236.25,72.75">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="23.25,43.25"
+              Start="0,0"
+              End="23.25,35.75">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17.625" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,17.625"
+                    Point2="0,21.625"
+                    Point3="4,21.625" />
+                  <mssgle:LineSegment
+                    End="19.25,21.625" />
+                  <mssgle:CubicBezierSegment
+                    Point1="19.25,21.625"
+                    Point2="23.25,21.625"
+                    Point3="23.25,25.625" />
+                  <mssgle:LineSegment
+                    End="23.25,35.75" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Data Flow Task\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

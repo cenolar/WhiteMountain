@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="DWSales BIUser"
+  DTS:DTSID="{69E26306-4194-4522-AFAC-84C61C8BCC29}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=wm-bos-pyrsql01.connors.whitemt.com;Initial Catalog=DWSales;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-{69E26306-4194-4522-AFAC-84C61C8BCC29}DWSales BIUser;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

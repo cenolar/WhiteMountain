@@ -1,0 +1,2663 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/7/2018 3:52:43 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="SURFACEBOOK2"
+  DTS:CreatorName="SURFACEBOOK2\cenol"
+  DTS:DTSID="{553684E5-6C90-4019-BCA7-CE5A048738CA}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="15.0.2000.180"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="LoadGarmentTypes"
+  DTS:PackageType="5"
+  DTS:VersionBuild="14"
+  DTS:VersionGUID="{F13EDD48-B813-472E-99B9-D1D9DFF890A1}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[WM-BOS-PYRSQL01.DWSales.BIUser]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{83034CD9-4645-4A0E-A9C7-5F61CAF8E9F8}"
+      DTS:ObjectName="WM-BOS-PYRSQL01.DWSales.BIUser">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=WM-BOS-PYRSQL01;User ID=BIUser;Initial Catalog=DWSales;Provider=SQLNCLI11.1;Persist Security Info=True;Auto Translate=False;">
+          <DTS:Password
+            DTS:Name="Password"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA5Z00I01FFUCzxJ7ia412lwAAAAAIAAAARABUAFMAAAAQZgAAAAEAACAAAAC95vtd0dCbyNWxyb34tUqE0KQPEMvoUncbajs61MwNLAAAAAAOgAAAAAIAACAAAACPtPZvjaknJHTTbb235XNbEChKVcGDoDVo3dqJgX1FsSAAAAARFKShG6aClrkUbiEz+tE4wNDCCo8+TJJq4sHc8Kur9kAAAABnkrYd6eeCvtmnL9L9t5IEgAMk6/PQG+/HX0bYHuu81v87l8dDVZ39pWYPbZe+jibP48q1DFfyc+D75soc2cn3</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Clear Staging"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{5993C0AF-7E08-42C6-A997-529D30F031D3}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Clear Staging"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2017 RC1; © 2017 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{69E26306-4194-4522-AFAC-84C61C8BCC29}"
+          SQLTask:SqlStatementSource="delete from StgGarmentTypes" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load Dimension"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{0369DFE8-6E2B-4BE0-ABB9-F5FA3CE8F795}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load Dimension"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load Dimension\Derived Column"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Derived Column"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load Dimension\Derived Column.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Dimension\Derived Column.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load Dimension\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dimension\Derived Column.Outputs[Derived Column Output].Columns[CreateDate]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load Dimension\Derived Column.Outputs[Derived Column Output].Columns[CreateDate]"
+                      name="CreateDate"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[GETDATE]()</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">GETDATE()</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Dimension\Derived Column.Outputs[Derived Column Output].Columns[ModifDate]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load Dimension\Derived Column.Outputs[Derived Column Output].Columns[ModifDate]"
+                      name="ModifDate"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[GETDATE]()</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">GETDATE()</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Dimension\Derived Column.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load Dimension\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dimension\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Dimension\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Dimension\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Dimension\Dimension"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Dimension"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[DimGarmentTypes]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Dimension\Dimension.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[WM-BOS-PYRSQL01.DWSales.BIUser]"
+                  connectionManagerRefId="Package.ConnectionManagers[WM-BOS-PYRSQL01.DWSales.BIUser]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].Columns[FinGoodRawMatFRB]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="1"
+                      cachedName="FinGoodRawMatFRB"
+                      externalMetadataColumnId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[FinGoodRawMatFRB]"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[FinGoodRawMatFRB]" />
+                    <inputColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].Columns[GarmentTypeCode]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="2"
+                      cachedName="GarmentTypeCode"
+                      externalMetadataColumnId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[GarmentTypeCode]"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[GarmentTypeCode]" />
+                    <inputColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].Columns[GarmentTypeDescription]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="60"
+                      cachedName="GarmentTypeDescription"
+                      externalMetadataColumnId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[GarmentTypeDescription]"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[GarmentTypeDescription]" />
+                    <inputColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].Columns[TrimTemplateID]"
+                      cachedDataType="i4"
+                      cachedName="TrimTemplateID"
+                      externalMetadataColumnId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[TrimTemplateID]"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[TrimTemplateID]" />
+                    <inputColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].Columns[ExcelSizeName]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="60"
+                      cachedName="ExcelSizeName"
+                      externalMetadataColumnId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[ExcelSizeName]"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[ExcelSizeName]" />
+                    <inputColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].Columns[ExcelGradingName]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="60"
+                      cachedName="ExcelGradingName"
+                      externalMetadataColumnId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[ExcelGradingName]"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[ExcelGradingName]" />
+                    <inputColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].Columns[MarkUpPerc]"
+                      cachedDataType="r4"
+                      cachedName="MarkUpPerc"
+                      externalMetadataColumnId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[MarkUpPerc]"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[MarkUpPerc]" />
+                    <inputColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].Columns[TicketID]"
+                      cachedDataType="i4"
+                      cachedName="TicketID"
+                      externalMetadataColumnId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[TicketID]"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[TicketID]" />
+                    <inputColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].Columns[QRSSelectionCode]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="3"
+                      cachedName="QRSSelectionCode"
+                      externalMetadataColumnId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[QRSSelectionCode]"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[QRSSelectionCode]" />
+                    <inputColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].Columns[TypeProductCode]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="4"
+                      cachedName="TypeProductCode"
+                      externalMetadataColumnId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[TypeProductCode]"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[TypeProductCode]" />
+                    <inputColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].Columns[CommodityId]"
+                      cachedDataType="i4"
+                      cachedName="CommodityId"
+                      externalMetadataColumnId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[CommodityId]"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[CommodityId]" />
+                    <inputColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].Columns[RetailDeptCode]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="4"
+                      cachedName="RetailDeptCode"
+                      externalMetadataColumnId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[RetailDeptCode]"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[RetailDeptCode]" />
+                    <inputColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].Columns[SourcingManagerId]"
+                      cachedDataType="i4"
+                      cachedName="SourcingManagerId"
+                      externalMetadataColumnId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[SourcingManagerId]"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[SourcingManagerId]" />
+                    <inputColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].Columns[BuyerCode]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="4"
+                      cachedName="BuyerCode"
+                      externalMetadataColumnId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[BuyerCode]"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[BuyerCode]" />
+                    <inputColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].Columns[ActionID]"
+                      cachedDataType="i4"
+                      cachedName="ActionID"
+                      externalMetadataColumnId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[ActionID]"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[ActionID]" />
+                    <inputColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].Columns[BodyTypeCounter]"
+                      cachedDataType="i4"
+                      cachedName="BodyTypeCounter"
+                      externalMetadataColumnId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[BodyTypeCounter]"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[BodyTypeCounter]" />
+                    <inputColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].Columns[DivisionNo]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="2"
+                      cachedName="DivisionNo"
+                      externalMetadataColumnId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[DivisionNo]"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[DivisionNo]" />
+                    <inputColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].Columns[PDMActiveYN]"
+                      cachedDataType="bool"
+                      cachedName="PDMActiveYN"
+                      externalMetadataColumnId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[PDMActiveYN]"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[PDMActiveYN]" />
+                    <inputColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].Columns[GarmentTypeAttributeCode]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="GarmentTypeAttributeCode"
+                      externalMetadataColumnId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[GarmentTypeAttributeCode]"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[GarmentTypeAttributeCode]" />
+                    <inputColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].Columns[MadeToMeasure_YN]"
+                      cachedDataType="bool"
+                      cachedName="MadeToMeasure_YN"
+                      externalMetadataColumnId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[MadeToMeasure_YN]"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[MadeToMeasure_YN]" />
+                    <inputColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].Columns[CreateDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="CreateDate"
+                      externalMetadataColumnId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[CreateDate]"
+                      lineageId="Package\Load Dimension\Derived Column.Outputs[Derived Column Output].Columns[CreateDate]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[FinGoodRawMatFRB]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      name="FinGoodRawMatFRB" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[GarmentTypeCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      name="GarmentTypeCode" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[GarmentTypeDescription]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      name="GarmentTypeDescription" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[TrimTemplateID]"
+                      dataType="i4"
+                      name="TrimTemplateID" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[ExcelSizeName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      name="ExcelSizeName" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[ExcelGradingName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      name="ExcelGradingName" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[MarkUpPerc]"
+                      dataType="r4"
+                      name="MarkUpPerc" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[TicketID]"
+                      dataType="i4"
+                      name="TicketID" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[QRSSelectionCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      name="QRSSelectionCode" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[TypeProductCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="4"
+                      name="TypeProductCode" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[CommodityId]"
+                      dataType="i4"
+                      name="CommodityId" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[RetailDeptCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="4"
+                      name="RetailDeptCode" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[SourcingManagerId]"
+                      dataType="i4"
+                      name="SourcingManagerId" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[BuyerCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="4"
+                      name="BuyerCode" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[ActionID]"
+                      dataType="i4"
+                      name="ActionID" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[BodyTypeCounter]"
+                      dataType="i4"
+                      name="BodyTypeCounter" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[DivisionNo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      name="DivisionNo" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[PDMActiveYN]"
+                      dataType="bool"
+                      name="PDMActiveYN" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[GarmentTypeAttributeCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="GarmentTypeAttributeCode" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[MadeToMeasure_YN]"
+                      dataType="bool"
+                      name="MadeToMeasure_YN" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[CreateDate]"
+                      dataType="dbTimeStamp"
+                      name="CreateDate" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[ModifDate]"
+                      dataType="dbTimeStamp"
+                      name="ModifDate" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Dimension\Dimension.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dimension\Dimension.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Dimension\Dimension.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Dimension.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Dimension\Dimension.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Dimension\Lookup"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Lookup"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [DimGarmentTypes]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [DimGarmentTypes]) [refTable]
+where [refTable].[GarmentTypeCode] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="FinGoodRawMatFRB" dataType="DT_STR" length="1" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="GarmentTypeCode" dataType="DT_STR" length="2" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="GarmentTypeDescription" dataType="DT_STR" length="60" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="TrimTemplateID" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="ExcelSizeName" dataType="DT_STR" length="60" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="ExcelGradingName" dataType="DT_STR" length="60" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="MarkUpPerc" dataType="DT_R4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="TicketID" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="QRSSelectionCode" dataType="DT_STR" length="3" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="TypeProductCode" dataType="DT_STR" length="4" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="CommodityId" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="RetailDeptCode" dataType="DT_STR" length="4" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="SourcingManagerId" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="BuyerCode" dataType="DT_STR" length="4" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="ActionID" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="BodyTypeCounter" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="DivisionNo" dataType="DT_STR" length="2" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="PDMActiveYN" dataType="DT_BOOL" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="GarmentTypeAttributeCode" dataType="DT_STR" length="10" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="MadeToMeasure_YN" dataType="DT_BOOL" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="CreateDate" dataType="DT_DBTIMESTAMP" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="ModifDate" dataType="DT_DBTIMESTAMP" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[GarmentTypeCode]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Dimension\Lookup.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[WM-BOS-PYRSQL01.DWSales.BIUser]"
+                  connectionManagerRefId="Package.ConnectionManagers[WM-BOS-PYRSQL01.DWSales.BIUser]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load Dimension\Lookup.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Dimension\Lookup.Inputs[Lookup Input].Columns[GarmentTypeCode]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="2"
+                      cachedName="GarmentTypeCode"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[GarmentTypeCode]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">GarmentTypeCode</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Dimension\Lookup.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Load Dimension\Lookup.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dimension\Lookup.Outputs[Lookup Match Output].Columns[GarmentTypeDescription]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Copy Column"
+                      length="60"
+                      lineageId="Package\Load Dimension\Lookup.Outputs[Lookup Match Output].Columns[GarmentTypeDescription]"
+                      name="GarmentTypeDescription"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">GarmentTypeDescription</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Dimension\Lookup.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Load Dimension\Lookup.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Dimension\Lookup.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Load Dimension\Lookup.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dimension\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Dimension\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Dimension\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Dimension\Staging"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Staging"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[StgGarmentTypes]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Dimension\Staging.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[WM-BOS-PYRSQL01.DWSales.BIUser]"
+                  connectionManagerRefId="Package.ConnectionManagers[WM-BOS-PYRSQL01.DWSales.BIUser]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[FinGoodRawMatFRB]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].ExternalColumns[FinGoodRawMatFRB]"
+                      length="1"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[FinGoodRawMatFRB]"
+                      name="FinGoodRawMatFRB"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[GarmentTypeCode]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].ExternalColumns[GarmentTypeCode]"
+                      length="2"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[GarmentTypeCode]"
+                      name="GarmentTypeCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[GarmentTypeDescription]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].ExternalColumns[GarmentTypeDescription]"
+                      length="60"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[GarmentTypeDescription]"
+                      name="GarmentTypeDescription"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[TrimTemplateID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].ExternalColumns[TrimTemplateID]"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[TrimTemplateID]"
+                      name="TrimTemplateID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[ExcelSizeName]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].ExternalColumns[ExcelSizeName]"
+                      length="60"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[ExcelSizeName]"
+                      name="ExcelSizeName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[ExcelGradingName]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].ExternalColumns[ExcelGradingName]"
+                      length="60"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[ExcelGradingName]"
+                      name="ExcelGradingName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[MarkUpPerc]"
+                      dataType="r4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].ExternalColumns[MarkUpPerc]"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[MarkUpPerc]"
+                      name="MarkUpPerc"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[TicketID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].ExternalColumns[TicketID]"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[TicketID]"
+                      name="TicketID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[QRSSelectionCode]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].ExternalColumns[QRSSelectionCode]"
+                      length="3"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[QRSSelectionCode]"
+                      name="QRSSelectionCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[TypeProductCode]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].ExternalColumns[TypeProductCode]"
+                      length="4"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[TypeProductCode]"
+                      name="TypeProductCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[CommodityId]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].ExternalColumns[CommodityId]"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[CommodityId]"
+                      name="CommodityId"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[RetailDeptCode]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].ExternalColumns[RetailDeptCode]"
+                      length="4"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[RetailDeptCode]"
+                      name="RetailDeptCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[SourcingManagerId]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].ExternalColumns[SourcingManagerId]"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[SourcingManagerId]"
+                      name="SourcingManagerId"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[BuyerCode]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].ExternalColumns[BuyerCode]"
+                      length="4"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[BuyerCode]"
+                      name="BuyerCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[ActionID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].ExternalColumns[ActionID]"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[ActionID]"
+                      name="ActionID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[BodyTypeCounter]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].ExternalColumns[BodyTypeCounter]"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[BodyTypeCounter]"
+                      name="BodyTypeCounter"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[DivisionNo]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].ExternalColumns[DivisionNo]"
+                      length="2"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[DivisionNo]"
+                      name="DivisionNo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[PDMActiveYN]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].ExternalColumns[PDMActiveYN]"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[PDMActiveYN]"
+                      name="PDMActiveYN"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[GarmentTypeAttributeCode]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].ExternalColumns[GarmentTypeAttributeCode]"
+                      length="10"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[GarmentTypeAttributeCode]"
+                      name="GarmentTypeAttributeCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[MadeToMeasure_YN]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].ExternalColumns[MadeToMeasure_YN]"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[MadeToMeasure_YN]"
+                      name="MadeToMeasure_YN"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].ExternalColumns[FinGoodRawMatFRB]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      name="FinGoodRawMatFRB" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].ExternalColumns[GarmentTypeCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      name="GarmentTypeCode" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].ExternalColumns[GarmentTypeDescription]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      name="GarmentTypeDescription" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].ExternalColumns[TrimTemplateID]"
+                      dataType="i4"
+                      name="TrimTemplateID" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].ExternalColumns[ExcelSizeName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      name="ExcelSizeName" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].ExternalColumns[ExcelGradingName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      name="ExcelGradingName" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].ExternalColumns[MarkUpPerc]"
+                      dataType="r4"
+                      name="MarkUpPerc" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].ExternalColumns[TicketID]"
+                      dataType="i4"
+                      name="TicketID" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].ExternalColumns[QRSSelectionCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      name="QRSSelectionCode" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].ExternalColumns[TypeProductCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="4"
+                      name="TypeProductCode" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].ExternalColumns[CommodityId]"
+                      dataType="i4"
+                      name="CommodityId" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].ExternalColumns[RetailDeptCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="4"
+                      name="RetailDeptCode" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].ExternalColumns[SourcingManagerId]"
+                      dataType="i4"
+                      name="SourcingManagerId" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].ExternalColumns[BuyerCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="4"
+                      name="BuyerCode" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].ExternalColumns[ActionID]"
+                      dataType="i4"
+                      name="ActionID" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].ExternalColumns[BodyTypeCounter]"
+                      dataType="i4"
+                      name="BodyTypeCounter" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].ExternalColumns[DivisionNo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      name="DivisionNo" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].ExternalColumns[PDMActiveYN]"
+                      dataType="bool"
+                      name="PDMActiveYN" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].ExternalColumns[GarmentTypeAttributeCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="GarmentTypeAttributeCode" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].ExternalColumns[MadeToMeasure_YN]"
+                      dataType="bool"
+                      name="MadeToMeasure_YN" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[FinGoodRawMatFRB]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[FinGoodRawMatFRB]"
+                      name="FinGoodRawMatFRB" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[GarmentTypeCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[GarmentTypeCode]"
+                      name="GarmentTypeCode" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[GarmentTypeDescription]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[GarmentTypeDescription]"
+                      name="GarmentTypeDescription" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[TrimTemplateID]"
+                      dataType="i4"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[TrimTemplateID]"
+                      name="TrimTemplateID" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[ExcelSizeName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[ExcelSizeName]"
+                      name="ExcelSizeName" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[ExcelGradingName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[ExcelGradingName]"
+                      name="ExcelGradingName" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[MarkUpPerc]"
+                      dataType="r4"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[MarkUpPerc]"
+                      name="MarkUpPerc" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[TicketID]"
+                      dataType="i4"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[TicketID]"
+                      name="TicketID" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[QRSSelectionCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[QRSSelectionCode]"
+                      name="QRSSelectionCode" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[TypeProductCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="4"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[TypeProductCode]"
+                      name="TypeProductCode" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[CommodityId]"
+                      dataType="i4"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[CommodityId]"
+                      name="CommodityId" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[RetailDeptCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="4"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[RetailDeptCode]"
+                      name="RetailDeptCode" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[SourcingManagerId]"
+                      dataType="i4"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[SourcingManagerId]"
+                      name="SourcingManagerId" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[BuyerCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="4"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[BuyerCode]"
+                      name="BuyerCode" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[ActionID]"
+                      dataType="i4"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[ActionID]"
+                      name="ActionID" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[BodyTypeCounter]"
+                      dataType="i4"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[BodyTypeCounter]"
+                      name="BodyTypeCounter" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[DivisionNo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[DivisionNo]"
+                      name="DivisionNo" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[PDMActiveYN]"
+                      dataType="bool"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[PDMActiveYN]"
+                      name="PDMActiveYN" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[GarmentTypeAttributeCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[GarmentTypeAttributeCode]"
+                      name="GarmentTypeAttributeCode" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[MadeToMeasure_YN]"
+                      dataType="bool"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[MadeToMeasure_YN]"
+                      name="MadeToMeasure_YN" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Dimension\Update"
+              componentClassID="Microsoft.OLEDBCommand"
+              contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Runs an SQL statement for each row in a data flow. For example, call a 'new employee setup' stored procedure for each row in the 'new employees' table. Note: running an SQL statement for each row of a large data flow may take a long time."
+              name="Update"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">update DimGarmentTypes
+set ModifDate = ?
+where GarmentTypeCode= ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Dimension\Update.Connections[OleDbConnection]"
+                  connectionManagerID="{69E26306-4194-4522-AFAC-84C61C8BCC29}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[DWSales BIUser]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load Dimension\Update.Inputs[OLE DB Command Input]"
+                  errorOrTruncationOperation="Command Execution"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Command Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Dimension\Update.Inputs[OLE DB Command Input].Columns[ModifDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="ModifDate"
+                      externalMetadataColumnId="Package\Load Dimension\Update.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      lineageId="Package\Load Dimension\Derived Column.Outputs[Derived Column Output].Columns[ModifDate]" />
+                    <inputColumn
+                      refId="Package\Load Dimension\Update.Inputs[OLE DB Command Input].Columns[GarmentTypeCode]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="2"
+                      cachedName="GarmentTypeCode"
+                      externalMetadataColumnId="Package\Load Dimension\Update.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      lineageId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output].Columns[GarmentTypeCode]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Update.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      dataType="dbTimeStamp"
+                      name="Param_0">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Load Dimension\Update.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      name="Param_1">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Dimension\Update.Outputs[OLE DB Command Output]"
+                  exclusionGroup="1"
+                  name="OLE DB Command Output"
+                  synchronousInputId="Package\Load Dimension\Update.Inputs[OLE DB Command Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Dimension\Update.Outputs[OLE DB Command Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Command Error Output"
+                  synchronousInputId="Package\Load Dimension\Update.Inputs[OLE DB Command Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dimension\Update.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Dimension\Update.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Dimension\Update.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Dimension\Update.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load Dimension.Paths[Derived Column Output]"
+              endId="Package\Load Dimension\Lookup.Inputs[Lookup Input]"
+              name="Derived Column Output"
+              startId="Package\Load Dimension\Derived Column.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load Dimension.Paths[Lookup Match Output]"
+              endId="Package\Load Dimension\Update.Inputs[OLE DB Command Input]"
+              name="Lookup Match Output"
+              startId="Package\Load Dimension\Lookup.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load Dimension.Paths[Lookup No Match Output]"
+              endId="Package\Load Dimension\Dimension.Inputs[OLE DB Destination Input]"
+              name="Lookup No Match Output"
+              startId="Package\Load Dimension\Lookup.Outputs[Lookup No Match Output]" />
+            <path
+              refId="Package\Load Dimension.Paths[OLE DB Source Output]"
+              endId="Package\Load Dimension\Derived Column.Inputs[Derived Column Input]"
+              name="OLE DB Source Output"
+              startId="Package\Load Dimension\Staging.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load Staging"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{904F24FA-CBED-4F2A-91F0-F8F89FB2589A}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load Staging"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load Staging\ERP"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="ERP"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[GarmentType]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Staging\ERP.Connections[OleDbConnection]"
+                  connectionManagerID="{1A6BF50A-C201-471C-A432-C57A2234007F}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.60.71.WM_Live.jim_readonly]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[FinGood_RawMat_FRB]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[FinGood_RawMat_FRB]"
+                      length="1"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[FinGood_RawMat_FRB]"
+                      name="FinGood_RawMat_FRB"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[GarmentType_Cd]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[GarmentType_Cd]"
+                      length="2"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[GarmentType_Cd]"
+                      name="GarmentType_Cd"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[GarmentType_Desc]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[GarmentType_Desc]"
+                      length="60"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[GarmentType_Desc]"
+                      name="GarmentType_Desc"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[Trim_Template_ID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[Trim_Template_ID]"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[Trim_Template_ID]"
+                      name="Trim_Template_ID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[Excel_Size_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[Excel_Size_Name]"
+                      length="60"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[Excel_Size_Name]"
+                      name="Excel_Size_Name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[Excel_Grading_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[Excel_Grading_Name]"
+                      length="60"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[Excel_Grading_Name]"
+                      name="Excel_Grading_Name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[MarkUp_Perc]"
+                      dataType="r4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[MarkUp_Perc]"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[MarkUp_Perc]"
+                      name="MarkUp_Perc"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[Ticket_ID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[Ticket_ID]"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[Ticket_ID]"
+                      name="Ticket_ID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[QRS_Selection_Cd]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[QRS_Selection_Cd]"
+                      length="3"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[QRS_Selection_Cd]"
+                      name="QRS_Selection_Cd"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[TypeProduct_Cd]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[TypeProduct_Cd]"
+                      length="4"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[TypeProduct_Cd]"
+                      name="TypeProduct_Cd"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[Commodity_Id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[Commodity_Id]"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[Commodity_Id]"
+                      name="Commodity_Id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[Retail_Dept_Cd]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[Retail_Dept_Cd]"
+                      length="4"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[Retail_Dept_Cd]"
+                      name="Retail_Dept_Cd"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[Sourcing_Manager_Id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[Sourcing_Manager_Id]"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[Sourcing_Manager_Id]"
+                      name="Sourcing_Manager_Id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[Buyer_Cd]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[Buyer_Cd]"
+                      length="4"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[Buyer_Cd]"
+                      name="Buyer_Cd"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[Action_ID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[Action_ID]"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[Action_ID]"
+                      name="Action_ID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[Body_Type_Counter]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[Body_Type_Counter]"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[Body_Type_Counter]"
+                      name="Body_Type_Counter"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[Division_No]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[Division_No]"
+                      length="2"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[Division_No]"
+                      name="Division_No"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[PDM_Active_YN]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[PDM_Active_YN]"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[PDM_Active_YN]"
+                      name="PDM_Active_YN"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[GarmentType_Attribute_Cd]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[GarmentType_Attribute_Cd]"
+                      length="10"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[GarmentType_Attribute_Cd]"
+                      name="GarmentType_Attribute_Cd"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[MadeToMeasure_YN]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[MadeToMeasure_YN]"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[MadeToMeasure_YN]"
+                      name="MadeToMeasure_YN"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[GarmentType_Grouping_Cd]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[GarmentType_Grouping_Cd]"
+                      length="2"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[GarmentType_Grouping_Cd]"
+                      name="GarmentType_Grouping_Cd"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[GL_Cost_Code_Default_Value]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[GL_Cost_Code_Default_Value]"
+                      length="2"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[GL_Cost_Code_Default_Value]"
+                      name="GL_Cost_Code_Default_Value"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[FinGood_RawMat_FRB]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      name="FinGood_RawMat_FRB" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[GarmentType_Cd]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      name="GarmentType_Cd" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[GarmentType_Desc]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      name="GarmentType_Desc" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[Trim_Template_ID]"
+                      dataType="i4"
+                      name="Trim_Template_ID" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[Excel_Size_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      name="Excel_Size_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[Excel_Grading_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      name="Excel_Grading_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[MarkUp_Perc]"
+                      dataType="r4"
+                      name="MarkUp_Perc" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[Ticket_ID]"
+                      dataType="i4"
+                      name="Ticket_ID" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[QRS_Selection_Cd]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      name="QRS_Selection_Cd" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[TypeProduct_Cd]"
+                      codePage="1252"
+                      dataType="str"
+                      length="4"
+                      name="TypeProduct_Cd" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[Commodity_Id]"
+                      dataType="i4"
+                      name="Commodity_Id" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[Retail_Dept_Cd]"
+                      codePage="1252"
+                      dataType="str"
+                      length="4"
+                      name="Retail_Dept_Cd" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[Sourcing_Manager_Id]"
+                      dataType="i4"
+                      name="Sourcing_Manager_Id" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[Buyer_Cd]"
+                      codePage="1252"
+                      dataType="str"
+                      length="4"
+                      name="Buyer_Cd" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[Action_ID]"
+                      dataType="i4"
+                      name="Action_ID" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[Body_Type_Counter]"
+                      dataType="i4"
+                      name="Body_Type_Counter" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[Division_No]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      name="Division_No" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[PDM_Active_YN]"
+                      dataType="bool"
+                      name="PDM_Active_YN" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[GarmentType_Attribute_Cd]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="GarmentType_Attribute_Cd" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[MadeToMeasure_YN]"
+                      dataType="bool"
+                      name="MadeToMeasure_YN" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[GarmentType_Grouping_Cd]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      name="GarmentType_Grouping_Cd" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[GL_Cost_Code_Default_Value]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      name="GL_Cost_Code_Default_Value" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[GarmentType_Cd]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[GarmentType_Cd]"
+                      name="GarmentType_Cd" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[GarmentType_Desc]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[GarmentType_Desc]"
+                      name="GarmentType_Desc" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[FinGood_RawMat_FRB]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[FinGood_RawMat_FRB]"
+                      name="FinGood_RawMat_FRB" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[Trim_Template_ID]"
+                      dataType="i4"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[Trim_Template_ID]"
+                      name="Trim_Template_ID" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[Excel_Size_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[Excel_Size_Name]"
+                      name="Excel_Size_Name" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[Excel_Grading_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[Excel_Grading_Name]"
+                      name="Excel_Grading_Name" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[MarkUp_Perc]"
+                      dataType="r4"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[MarkUp_Perc]"
+                      name="MarkUp_Perc" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[Ticket_ID]"
+                      dataType="i4"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[Ticket_ID]"
+                      name="Ticket_ID" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[QRS_Selection_Cd]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[QRS_Selection_Cd]"
+                      name="QRS_Selection_Cd" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[TypeProduct_Cd]"
+                      codePage="1252"
+                      dataType="str"
+                      length="4"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[TypeProduct_Cd]"
+                      name="TypeProduct_Cd" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[Commodity_Id]"
+                      dataType="i4"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[Commodity_Id]"
+                      name="Commodity_Id" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[Retail_Dept_Cd]"
+                      codePage="1252"
+                      dataType="str"
+                      length="4"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[Retail_Dept_Cd]"
+                      name="Retail_Dept_Cd" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[Sourcing_Manager_Id]"
+                      dataType="i4"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[Sourcing_Manager_Id]"
+                      name="Sourcing_Manager_Id" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[Buyer_Cd]"
+                      codePage="1252"
+                      dataType="str"
+                      length="4"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[Buyer_Cd]"
+                      name="Buyer_Cd" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[Action_ID]"
+                      dataType="i4"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[Action_ID]"
+                      name="Action_ID" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[Body_Type_Counter]"
+                      dataType="i4"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[Body_Type_Counter]"
+                      name="Body_Type_Counter" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[Division_No]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[Division_No]"
+                      name="Division_No" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[PDM_Active_YN]"
+                      dataType="bool"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[PDM_Active_YN]"
+                      name="PDM_Active_YN" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[GarmentType_Attribute_Cd]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[GarmentType_Attribute_Cd]"
+                      name="GarmentType_Attribute_Cd" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[MadeToMeasure_YN]"
+                      dataType="bool"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[MadeToMeasure_YN]"
+                      name="MadeToMeasure_YN" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[GarmentType_Grouping_Cd]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[GarmentType_Grouping_Cd]"
+                      name="GarmentType_Grouping_Cd" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[GL_Cost_Code_Default_Value]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[GL_Cost_Code_Default_Value]"
+                      name="GL_Cost_Code_Default_Value" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Staging\Staging"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Staging"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[StgGarmentTypes]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Staging\Staging.Connections[OleDbConnection]"
+                  connectionManagerID="{69E26306-4194-4522-AFAC-84C61C8BCC29}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[DWSales BIUser]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].Columns[FinGood_RawMat_FRB]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="1"
+                      cachedName="FinGood_RawMat_FRB"
+                      externalMetadataColumnId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[FinGoodRawMatFRB]"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[FinGood_RawMat_FRB]" />
+                    <inputColumn
+                      refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].Columns[GarmentType_Cd]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="2"
+                      cachedName="GarmentType_Cd"
+                      externalMetadataColumnId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[GarmentTypeCode]"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[GarmentType_Cd]" />
+                    <inputColumn
+                      refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].Columns[GarmentType_Desc]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="60"
+                      cachedName="GarmentType_Desc"
+                      externalMetadataColumnId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[GarmentTypeDescription]"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[GarmentType_Desc]" />
+                    <inputColumn
+                      refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].Columns[Trim_Template_ID]"
+                      cachedDataType="i4"
+                      cachedName="Trim_Template_ID"
+                      externalMetadataColumnId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[TrimTemplateID]"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[Trim_Template_ID]" />
+                    <inputColumn
+                      refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].Columns[Excel_Size_Name]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="60"
+                      cachedName="Excel_Size_Name"
+                      externalMetadataColumnId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[ExcelSizeName]"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[Excel_Size_Name]" />
+                    <inputColumn
+                      refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].Columns[Excel_Grading_Name]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="60"
+                      cachedName="Excel_Grading_Name"
+                      externalMetadataColumnId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[ExcelGradingName]"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[Excel_Grading_Name]" />
+                    <inputColumn
+                      refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].Columns[MarkUp_Perc]"
+                      cachedDataType="r4"
+                      cachedName="MarkUp_Perc"
+                      externalMetadataColumnId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[MarkUpPerc]"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[MarkUp_Perc]" />
+                    <inputColumn
+                      refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].Columns[Ticket_ID]"
+                      cachedDataType="i4"
+                      cachedName="Ticket_ID"
+                      externalMetadataColumnId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[TicketID]"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[Ticket_ID]" />
+                    <inputColumn
+                      refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].Columns[QRS_Selection_Cd]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="3"
+                      cachedName="QRS_Selection_Cd"
+                      externalMetadataColumnId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[QRSSelectionCode]"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[QRS_Selection_Cd]" />
+                    <inputColumn
+                      refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].Columns[TypeProduct_Cd]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="4"
+                      cachedName="TypeProduct_Cd"
+                      externalMetadataColumnId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[TypeProductCode]"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[TypeProduct_Cd]" />
+                    <inputColumn
+                      refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].Columns[Commodity_Id]"
+                      cachedDataType="i4"
+                      cachedName="Commodity_Id"
+                      externalMetadataColumnId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[CommodityId]"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[Commodity_Id]" />
+                    <inputColumn
+                      refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].Columns[Retail_Dept_Cd]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="4"
+                      cachedName="Retail_Dept_Cd"
+                      externalMetadataColumnId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[RetailDeptCode]"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[Retail_Dept_Cd]" />
+                    <inputColumn
+                      refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].Columns[Sourcing_Manager_Id]"
+                      cachedDataType="i4"
+                      cachedName="Sourcing_Manager_Id"
+                      externalMetadataColumnId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[SourcingManagerId]"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[Sourcing_Manager_Id]" />
+                    <inputColumn
+                      refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].Columns[Buyer_Cd]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="4"
+                      cachedName="Buyer_Cd"
+                      externalMetadataColumnId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[BuyerCode]"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[Buyer_Cd]" />
+                    <inputColumn
+                      refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].Columns[Action_ID]"
+                      cachedDataType="i4"
+                      cachedName="Action_ID"
+                      externalMetadataColumnId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[ActionID]"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[Action_ID]" />
+                    <inputColumn
+                      refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].Columns[Body_Type_Counter]"
+                      cachedDataType="i4"
+                      cachedName="Body_Type_Counter"
+                      externalMetadataColumnId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[BodyTypeCounter]"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[Body_Type_Counter]" />
+                    <inputColumn
+                      refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].Columns[Division_No]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="2"
+                      cachedName="Division_No"
+                      externalMetadataColumnId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[DivisionNo]"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[Division_No]" />
+                    <inputColumn
+                      refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].Columns[PDM_Active_YN]"
+                      cachedDataType="bool"
+                      cachedName="PDM_Active_YN"
+                      externalMetadataColumnId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[PDMActiveYN]"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[PDM_Active_YN]" />
+                    <inputColumn
+                      refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].Columns[GarmentType_Attribute_Cd]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="GarmentType_Attribute_Cd"
+                      externalMetadataColumnId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[GarmentTypeAttributeCode]"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[GarmentType_Attribute_Cd]" />
+                    <inputColumn
+                      refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].Columns[MadeToMeasure_YN]"
+                      cachedDataType="bool"
+                      cachedName="MadeToMeasure_YN"
+                      externalMetadataColumnId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[MadeToMeasure_YN]"
+                      lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[MadeToMeasure_YN]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[FinGoodRawMatFRB]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      name="FinGoodRawMatFRB" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[GarmentTypeCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      name="GarmentTypeCode" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[GarmentTypeDescription]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      name="GarmentTypeDescription" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[TrimTemplateID]"
+                      dataType="i4"
+                      name="TrimTemplateID" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[ExcelSizeName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      name="ExcelSizeName" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[ExcelGradingName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      name="ExcelGradingName" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[MarkUpPerc]"
+                      dataType="r4"
+                      name="MarkUpPerc" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[TicketID]"
+                      dataType="i4"
+                      name="TicketID" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[QRSSelectionCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      name="QRSSelectionCode" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[TypeProductCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="4"
+                      name="TypeProductCode" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[CommodityId]"
+                      dataType="i4"
+                      name="CommodityId" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[RetailDeptCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="4"
+                      name="RetailDeptCode" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[SourcingManagerId]"
+                      dataType="i4"
+                      name="SourcingManagerId" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[BuyerCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="4"
+                      name="BuyerCode" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[ActionID]"
+                      dataType="i4"
+                      name="ActionID" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[BodyTypeCounter]"
+                      dataType="i4"
+                      name="BodyTypeCounter" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[DivisionNo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      name="DivisionNo" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[PDMActiveYN]"
+                      dataType="bool"
+                      name="PDMActiveYN" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[GarmentTypeAttributeCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="GarmentTypeAttributeCode" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[MadeToMeasure_YN]"
+                      dataType="bool"
+                      name="MadeToMeasure_YN" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Staging\Staging.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Staging\Staging.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Staging\Staging.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Staging\Staging.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Staging\Staging.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load Staging.Paths[OLE DB Source Output]"
+              endId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Load Staging\ERP.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{D8638732-8EF7-460E-9763-0C4B1897116C}"
+      DTS:From="Package\Clear Staging"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Load Staging" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{1A0E8C25-55BC-4CD5-B444-BF0C3AD16E6B}"
+      DTS:From="Package\Load Staging"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Load Dimension" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="146,42"
+          Id="Package\Clear Staging"
+          TopLeft="301,42" />
+        <NodeLayout
+          Size="158,42"
+          Id="Package\Load Dimension"
+          TopLeft="279,203" />
+        <NodeLayout
+          Size="144,42"
+          Id="Package\Load Staging"
+          TopLeft="303,121" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="374.5,84">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37"
+              Start="0,0"
+              End="0,29.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="375,163">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-17,40"
+              Start="0,0"
+              End="-17,32.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16"
+                    Point2="0,20"
+                    Point3="-4,20" />
+                  <mssgle:LineSegment
+                    End="-13,20" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-13,20"
+                    Point2="-17,20"
+                    Point3="-17,24" />
+                  <mssgle:LineSegment
+                    End="-17,32.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Load Dimension">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="115,42"
+          Id="Package\Load Dimension\Lookup"
+          TopLeft="370,233" />
+        <NodeLayout
+          Size="114,42"
+          Id="Package\Load Dimension\Update"
+          TopLeft="640,338" />
+        <NodeLayout
+          Size="116,42"
+          Id="Package\Load Dimension\Staging"
+          TopLeft="354,52" />
+        <NodeLayout
+          Size="158,42"
+          Id="Package\Load Dimension\Derived Column"
+          TopLeft="351,149" />
+        <EdgeLayout
+          Id="Package\Load Dimension.Paths[OLE DB Source Output]"
+          TopLeft="412,94">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="18,55"
+              Start="0,0"
+              End="18,47.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,23.5"
+                    Point2="0,27.5"
+                    Point3="4,27.5" />
+                  <mssgle:LineSegment
+                    End="14,27.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="14,27.5"
+                    Point2="18,27.5"
+                    Point3="18,31.5" />
+                  <mssgle:LineSegment
+                    End="18,47.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Dimension.Paths[Lookup Match Output]"
+          TopLeft="445.333333333333,275">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="251.666666666667,63"
+              Start="0,0"
+              End="251.666666666667,55.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.7186963979417" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,21.7186963979417"
+                    Point2="0,25.7186963979417"
+                    Point3="4,25.7186963979417" />
+                  <mssgle:LineSegment
+                    End="247.666666666667,25.7186963979417" />
+                  <mssgle:CubicBezierSegment
+                    Point1="247.666666666667,25.7186963979417"
+                    Point2="251.666666666667,25.7186963979417"
+                    Point3="251.666666666667,29.7186963979417" />
+                  <mssgle:LineSegment
+                    End="251.666666666667,55.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="77.6419466145835,30.7186963979417,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Dimension.Paths[Derived Column Output]"
+          TopLeft="428.75,191">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,42"
+              Start="0,0"
+              End="0,34.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,34.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="131,42"
+          Id="Package\Load Dimension\Dimension"
+          TopLeft="319,357" />
+        <EdgeLayout
+          Id="Package\Load Dimension.Paths[Lookup No Match Output]"
+          TopLeft="409.666666666667,275">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-25.1666666666667,82"
+              Start="0,0"
+              End="-25.1666666666667,74.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.47512864494" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,29.47512864494"
+                    Point2="0,33.47512864494"
+                    Point3="-4,33.47512864494" />
+                  <mssgle:LineSegment
+                    End="-21.1666666666667,33.47512864494" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-21.1666666666667,33.47512864494"
+                    Point2="-25.1666666666667,33.47512864494"
+                    Point3="-25.1666666666667,37.47512864494" />
+                  <mssgle:LineSegment
+                    End="-25.1666666666667,74.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-68.3897200520833,38.47512864494,111.6127734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Dimension\Lookup">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Dimension\Staging">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Dimension\Dimension">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Load Staging">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="102,42"
+          Id="Package\Load Staging\ERP"
+          TopLeft="396,105" />
+        <NodeLayout
+          Size="116,42"
+          Id="Package\Load Staging\Staging"
+          TopLeft="405,214" />
+        <EdgeLayout
+          Id="Package\Load Staging.Paths[OLE DB Source Output]"
+          TopLeft="447,147">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="16,67"
+              Start="0,0"
+              End="16,59.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,29.5"
+                    Point2="0,33.5"
+                    Point3="4,33.5" />
+                  <mssgle:LineSegment
+                    End="12,33.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="12,33.5"
+                    Point2="16,33.5"
+                    Point3="16,37.5" />
+                  <mssgle:LineSegment
+                    End="16,59.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Staging\ERP">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Staging\Staging">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

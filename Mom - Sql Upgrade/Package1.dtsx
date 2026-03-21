@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/26/2018 7:28:36 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="SURFACEBOOK2"
+  DTS:CreatorName="SURFACEBOOK2\cenol"
+  DTS:DTSID="{173B0BB3-C598-486D-B79D-DF69274ABCB0}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="15.0.2000.180"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionGUID="{6DCBF842-2C6C-493F-9813-B85950370A65}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables />
+</DTS:Executable>

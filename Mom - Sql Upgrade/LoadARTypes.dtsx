@@ -1,0 +1,1673 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/7/2018 3:52:43 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="SURFACEBOOK2"
+  DTS:CreatorName="SURFACEBOOK2\cenol"
+  DTS:DTSID="{85AE0EF8-44AF-411A-A52C-EBCAF647AFE1}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="15.0.2000.180"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="LoadARTypes"
+  DTS:PackageType="5"
+  DTS:VersionBuild="5"
+  DTS:VersionGUID="{C9C58D4B-A5ED-45D7-972D-B940A7134145}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[WM-BOS-PYRSQL01.DWSales.BIUser]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{0D84F310-C96D-42DA-9FF0-F6ABF79D77B3}"
+      DTS:ObjectName="WM-BOS-PYRSQL01.DWSales.BIUser">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=WM-BOS-PYRSQL01;User ID=BIUser;Initial Catalog=DWSales;Provider=SQLNCLI11.1;Persist Security Info=True;Auto Translate=False;">
+          <DTS:Password
+            DTS:Name="Password"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA5Z00I01FFUCzxJ7ia412lwAAAAAIAAAARABUAFMAAAAQZgAAAAEAACAAAAB1PwUnyvPJElLctUrRGIca6X7Ua8ioBxETcJjKt+tviQAAAAAOgAAAAAIAACAAAAAJN6MeN47xwCkiee7dHseIc3OHqU6MYcIFbxhKzZKSAiAAAAA4LT+dqng2LsyV/MFrF6Lclulx4i96WWbhIOcjnVYunEAAAADWlm8WnAXyEFLL3r0pnm6Mbt5hg6PtPPhkigK2EIBB3hjpBHMvAJmm5S6TgDdT3gbjmA/UzLuPDU1XbactoCrs</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Clear Staging"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{02946878-9E77-4A66-AF97-8CC536D268B4}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Clear Staging"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2017 RC1; © 2017 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{69E26306-4194-4522-AFAC-84C61C8BCC29}"
+          SQLTask:SqlStatementSource="delete from StgARType" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load DimARType"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{A17C18F7-023F-4F10-AB78-C263FD9D70D5}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load DimARType"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load DimARType\Derived Column"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Derived Column"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load DimARType\Derived Column.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load DimARType\Derived Column.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load DimARType\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimARType\Derived Column.Outputs[Derived Column Output].Columns[CreateDate]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load DimARType\Derived Column.Outputs[Derived Column Output].Columns[CreateDate]"
+                      name="CreateDate"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[GETDATE]()</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">GETDATE()</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DimARType\Derived Column.Outputs[Derived Column Output].Columns[ModifDate]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load DimARType\Derived Column.Outputs[Derived Column Output].Columns[ModifDate]"
+                      name="ModifDate"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[GETDATE]()</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">GETDATE()</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load DimARType\Derived Column.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load DimARType\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimARType\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load DimARType\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load DimARType\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load DimARType\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load DimARType\Insert into Dim"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Insert into Dim"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[DimARType]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load DimARType\Insert into Dim.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[WM-BOS-PYRSQL01.DWSales.BIUser]"
+                  connectionManagerRefId="Package.ConnectionManagers[WM-BOS-PYRSQL01.DWSales.BIUser]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load DimARType\Insert into Dim.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load DimARType\Insert into Dim.Inputs[OLE DB Destination Input].Columns[CreateDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="CreateDate"
+                      externalMetadataColumnId="Package\Load DimARType\Insert into Dim.Inputs[OLE DB Destination Input].ExternalColumns[CreateDate]"
+                      lineageId="Package\Load DimARType\Derived Column.Outputs[Derived Column Output].Columns[CreateDate]" />
+                    <inputColumn
+                      refId="Package\Load DimARType\Insert into Dim.Inputs[OLE DB Destination Input].Columns[AR_Type_Cd]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="2"
+                      cachedName="AR_Type_Cd"
+                      externalMetadataColumnId="Package\Load DimARType\Insert into Dim.Inputs[OLE DB Destination Input].ExternalColumns[ARTypeCode]"
+                      lineageId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Output].Columns[AR_Type_Cd]" />
+                    <inputColumn
+                      refId="Package\Load DimARType\Insert into Dim.Inputs[OLE DB Destination Input].Columns[AR_Type_Desc]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="30"
+                      cachedName="AR_Type_Desc"
+                      externalMetadataColumnId="Package\Load DimARType\Insert into Dim.Inputs[OLE DB Destination Input].ExternalColumns[ARTypeDescription]"
+                      lineageId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Output].Columns[AR_Type_Desc]" />
+                    <inputColumn
+                      refId="Package\Load DimARType\Insert into Dim.Inputs[OLE DB Destination Input].Columns[AR_Type_ID]"
+                      cachedDataType="i4"
+                      cachedName="AR_Type_ID"
+                      externalMetadataColumnId="Package\Load DimARType\Insert into Dim.Inputs[OLE DB Destination Input].ExternalColumns[ARTypeID]"
+                      lineageId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Output].Columns[AR_Type_ID]" />
+                    <inputColumn
+                      refId="Package\Load DimARType\Insert into Dim.Inputs[OLE DB Destination Input].Columns[Charge_Interest_YN]"
+                      cachedDataType="bool"
+                      cachedName="Charge_Interest_YN"
+                      externalMetadataColumnId="Package\Load DimARType\Insert into Dim.Inputs[OLE DB Destination Input].ExternalColumns[ChargeInterestYN]"
+                      lineageId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Output].Columns[Charge_Interest_YN]" />
+                    <inputColumn
+                      refId="Package\Load DimARType\Insert into Dim.Inputs[OLE DB Destination Input].Columns[Claims_YN]"
+                      cachedDataType="bool"
+                      cachedName="Claims_YN"
+                      externalMetadataColumnId="Package\Load DimARType\Insert into Dim.Inputs[OLE DB Destination Input].ExternalColumns[ClaimsYN]"
+                      lineageId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Output].Columns[Claims_YN]" />
+                    <inputColumn
+                      refId="Package\Load DimARType\Insert into Dim.Inputs[OLE DB Destination Input].Columns[FollowUpDays]"
+                      cachedDataType="i4"
+                      cachedName="FollowUpDays"
+                      externalMetadataColumnId="Package\Load DimARType\Insert into Dim.Inputs[OLE DB Destination Input].ExternalColumns[FollowUpDays]"
+                      lineageId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Output].Columns[FollowUpDays]" />
+                    <inputColumn
+                      refId="Package\Load DimARType\Insert into Dim.Inputs[OLE DB Destination Input].Columns[ModifDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="ModifDate"
+                      externalMetadataColumnId="Package\Load DimARType\Insert into Dim.Inputs[OLE DB Destination Input].ExternalColumns[ModifDate]"
+                      lineageId="Package\Load DimARType\Derived Column.Outputs[Derived Column Output].Columns[ModifDate]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load DimARType\Insert into Dim.Inputs[OLE DB Destination Input].ExternalColumns[CreateDate]"
+                      dataType="dbTimeStamp"
+                      name="CreateDate" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimARType\Insert into Dim.Inputs[OLE DB Destination Input].ExternalColumns[ModifDate]"
+                      dataType="dbTimeStamp"
+                      name="ModifDate" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimARType\Insert into Dim.Inputs[OLE DB Destination Input].ExternalColumns[ARTypeCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      name="ARTypeCode" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimARType\Insert into Dim.Inputs[OLE DB Destination Input].ExternalColumns[ARTypeDescription]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      name="ARTypeDescription" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimARType\Insert into Dim.Inputs[OLE DB Destination Input].ExternalColumns[ClaimsYN]"
+                      dataType="bool"
+                      name="ClaimsYN" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimARType\Insert into Dim.Inputs[OLE DB Destination Input].ExternalColumns[ChargeInterestYN]"
+                      dataType="bool"
+                      name="ChargeInterestYN" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimARType\Insert into Dim.Inputs[OLE DB Destination Input].ExternalColumns[ARTypeID]"
+                      dataType="i4"
+                      name="ARTypeID" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimARType\Insert into Dim.Inputs[OLE DB Destination Input].ExternalColumns[FollowUpDays]"
+                      dataType="i4"
+                      name="FollowUpDays" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load DimARType\Insert into Dim.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load DimARType\Insert into Dim.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimARType\Insert into Dim.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load DimARType\Insert into Dim.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load DimARType\Insert into Dim.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load DimARType\Insert into Dim.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load DimARType\Lookup"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Lookup"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[DimARType]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[DimARType]) [refTable]
+where [refTable].[ARTypeCode] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="ARTypeCode" dataType="DT_STR" length="2" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="ARTypeDescription" dataType="DT_STR" length="30" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="ClaimsYN" dataType="DT_BOOL" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="ChargeInterestYN" dataType="DT_BOOL" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="ARTypeID" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="FollowUpDays" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="CreateDate" dataType="DT_DBTIMESTAMP" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="ModifDate" dataType="DT_DBTIMESTAMP" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Load DimARType\StgARType.Outputs[OLE DB Source Output].Columns[AR_Type_Cd]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load DimARType\Lookup.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[WM-BOS-PYRSQL01.DWSales.BIUser]"
+                  connectionManagerRefId="Package.ConnectionManagers[WM-BOS-PYRSQL01.DWSales.BIUser]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load DimARType\Lookup.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load DimARType\Lookup.Inputs[Lookup Input].Columns[AR_Type_Cd]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="2"
+                      cachedName="AR_Type_Cd"
+                      lineageId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Output].Columns[AR_Type_Cd]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">ARTypeCode</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load DimARType\Lookup.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Load DimARType\Lookup.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimARType\Lookup.Outputs[Lookup Match Output].Columns[ARTypeDescription]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Copy Column"
+                      length="30"
+                      lineageId="Package\Load DimARType\Lookup.Outputs[Lookup Match Output].Columns[ARTypeDescription]"
+                      name="ARTypeDescription"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">ARTypeDescription</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load DimARType\Lookup.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Load DimARType\Lookup.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load DimARType\Lookup.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Load DimARType\Lookup.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimARType\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load DimARType\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load DimARType\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load DimARType\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load DimARType\StgARType"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="StgARType"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[StgARType]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load DimARType\StgARType.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[WM-BOS-PYRSQL01.DWSales.BIUser]"
+                  connectionManagerRefId="Package.ConnectionManagers[WM-BOS-PYRSQL01.DWSales.BIUser]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Output].Columns[AR_Type_Cd]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Output].ExternalColumns[AR_Type_Cd]"
+                      length="2"
+                      lineageId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Output].Columns[AR_Type_Cd]"
+                      name="AR_Type_Cd"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Output].Columns[AR_Type_Desc]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Output].ExternalColumns[AR_Type_Desc]"
+                      length="30"
+                      lineageId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Output].Columns[AR_Type_Desc]"
+                      name="AR_Type_Desc"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Output].Columns[Claims_YN]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Output].ExternalColumns[Claims_YN]"
+                      lineageId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Output].Columns[Claims_YN]"
+                      name="Claims_YN"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Output].Columns[Charge_Interest_YN]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Output].ExternalColumns[Charge_Interest_YN]"
+                      lineageId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Output].Columns[Charge_Interest_YN]"
+                      name="Charge_Interest_YN"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Output].Columns[AR_Type_ID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Output].ExternalColumns[AR_Type_ID]"
+                      lineageId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Output].Columns[AR_Type_ID]"
+                      name="AR_Type_ID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Output].Columns[FollowUpDays]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Output].ExternalColumns[FollowUpDays]"
+                      lineageId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Output].Columns[FollowUpDays]"
+                      name="FollowUpDays"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Output].ExternalColumns[AR_Type_Cd]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      name="AR_Type_Cd" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Output].ExternalColumns[AR_Type_Desc]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      name="AR_Type_Desc" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Output].ExternalColumns[Claims_YN]"
+                      dataType="bool"
+                      name="Claims_YN" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Output].ExternalColumns[Charge_Interest_YN]"
+                      dataType="bool"
+                      name="Charge_Interest_YN" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Output].ExternalColumns[AR_Type_ID]"
+                      dataType="i4"
+                      name="AR_Type_ID" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Output].ExternalColumns[FollowUpDays]"
+                      dataType="i4"
+                      name="FollowUpDays" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Error Output].Columns[AR_Type_Cd]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      lineageId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Error Output].Columns[AR_Type_Cd]"
+                      name="AR_Type_Cd" />
+                    <outputColumn
+                      refId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Error Output].Columns[AR_Type_Desc]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      lineageId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Error Output].Columns[AR_Type_Desc]"
+                      name="AR_Type_Desc" />
+                    <outputColumn
+                      refId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Error Output].Columns[Claims_YN]"
+                      dataType="bool"
+                      lineageId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Error Output].Columns[Claims_YN]"
+                      name="Claims_YN" />
+                    <outputColumn
+                      refId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Error Output].Columns[Charge_Interest_YN]"
+                      dataType="bool"
+                      lineageId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Error Output].Columns[Charge_Interest_YN]"
+                      name="Charge_Interest_YN" />
+                    <outputColumn
+                      refId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Error Output].Columns[AR_Type_ID]"
+                      dataType="i4"
+                      lineageId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Error Output].Columns[AR_Type_ID]"
+                      name="AR_Type_ID" />
+                    <outputColumn
+                      refId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Error Output].Columns[FollowUpDays]"
+                      dataType="i4"
+                      lineageId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Error Output].Columns[FollowUpDays]"
+                      name="FollowUpDays" />
+                    <outputColumn
+                      refId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load DimARType\Update"
+              componentClassID="Microsoft.OLEDBCommand"
+              contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Runs an SQL statement for each row in a data flow. For example, call a 'new employee setup' stored procedure for each row in the 'new employees' table. Note: running an SQL statement for each row of a large data flow may take a long time."
+              name="Update"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">update DimARType
+set ARTypeID = ?,
+ARTypeDescription = ?,
+ModifDate = ?
+where ARTypeCode= ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load DimARType\Update.Connections[OleDbConnection]"
+                  connectionManagerID="{69E26306-4194-4522-AFAC-84C61C8BCC29}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[DWSales BIUser]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load DimARType\Update.Inputs[OLE DB Command Input]"
+                  errorOrTruncationOperation="Command Execution"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Command Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load DimARType\Update.Inputs[OLE DB Command Input].Columns[ModifDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="ModifDate"
+                      externalMetadataColumnId="Package\Load DimARType\Update.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                      lineageId="Package\Load DimARType\Derived Column.Outputs[Derived Column Output].Columns[ModifDate]" />
+                    <inputColumn
+                      refId="Package\Load DimARType\Update.Inputs[OLE DB Command Input].Columns[AR_Type_ID]"
+                      cachedDataType="i4"
+                      cachedName="AR_Type_ID"
+                      externalMetadataColumnId="Package\Load DimARType\Update.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      lineageId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Output].Columns[AR_Type_ID]" />
+                    <inputColumn
+                      refId="Package\Load DimARType\Update.Inputs[OLE DB Command Input].Columns[AR_Type_Cd]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="2"
+                      cachedName="AR_Type_Cd"
+                      externalMetadataColumnId="Package\Load DimARType\Update.Inputs[OLE DB Command Input].ExternalColumns[Param_3]"
+                      lineageId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Output].Columns[AR_Type_Cd]" />
+                    <inputColumn
+                      refId="Package\Load DimARType\Update.Inputs[OLE DB Command Input].Columns[AR_Type_Desc]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="30"
+                      cachedName="AR_Type_Desc"
+                      externalMetadataColumnId="Package\Load DimARType\Update.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      lineageId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Output].Columns[AR_Type_Desc]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load DimARType\Update.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      dataType="i4"
+                      name="Param_0">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Load DimARType\Update.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      name="Param_1">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Load DimARType\Update.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                      dataType="dbTimeStamp"
+                      name="Param_2">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Load DimARType\Update.Inputs[OLE DB Command Input].ExternalColumns[Param_3]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      name="Param_3">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load DimARType\Update.Outputs[OLE DB Command Output]"
+                  exclusionGroup="1"
+                  name="OLE DB Command Output"
+                  synchronousInputId="Package\Load DimARType\Update.Inputs[OLE DB Command Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load DimARType\Update.Outputs[OLE DB Command Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Command Error Output"
+                  synchronousInputId="Package\Load DimARType\Update.Inputs[OLE DB Command Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimARType\Update.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load DimARType\Update.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load DimARType\Update.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load DimARType\Update.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load DimARType.Paths[Derived Column Output]"
+              endId="Package\Load DimARType\Lookup.Inputs[Lookup Input]"
+              name="Derived Column Output"
+              startId="Package\Load DimARType\Derived Column.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load DimARType.Paths[Lookup Match Output]"
+              endId="Package\Load DimARType\Update.Inputs[OLE DB Command Input]"
+              name="Lookup Match Output"
+              startId="Package\Load DimARType\Lookup.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load DimARType.Paths[Lookup No Match Output]"
+              endId="Package\Load DimARType\Insert into Dim.Inputs[OLE DB Destination Input]"
+              name="Lookup No Match Output"
+              startId="Package\Load DimARType\Lookup.Outputs[Lookup No Match Output]" />
+            <path
+              refId="Package\Load DimARType.Paths[OLE DB Source Output]"
+              endId="Package\Load DimARType\Derived Column.Inputs[Derived Column Input]"
+              name="OLE DB Source Output"
+              startId="Package\Load DimARType\StgARType.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load Staging"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{E8801D40-48B9-4D92-B802-49955339216A}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load Staging"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load Staging\ERP - ARType"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="ERP - ARType"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[AR_Type]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Staging\ERP - ARType.Connections[OleDbConnection]"
+                  connectionManagerID="{1A6BF50A-C201-471C-A432-C57A2234007F}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.60.71.WM_Live.jim_readonly]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Output].Columns[AR_Type_Cd]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Output].ExternalColumns[AR_Type_Cd]"
+                      length="2"
+                      lineageId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Output].Columns[AR_Type_Cd]"
+                      name="AR_Type_Cd"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Output].Columns[AR_Type_Desc]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Output].ExternalColumns[AR_Type_Desc]"
+                      length="30"
+                      lineageId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Output].Columns[AR_Type_Desc]"
+                      name="AR_Type_Desc"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Output].Columns[Claims_YN]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Output].ExternalColumns[Claims_YN]"
+                      lineageId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Output].Columns[Claims_YN]"
+                      name="Claims_YN"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Output].Columns[Charge_Interest_YN]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Output].ExternalColumns[Charge_Interest_YN]"
+                      lineageId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Output].Columns[Charge_Interest_YN]"
+                      name="Charge_Interest_YN"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Output].Columns[AR_Type_ID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Output].ExternalColumns[AR_Type_ID]"
+                      lineageId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Output].Columns[AR_Type_ID]"
+                      name="AR_Type_ID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Output].Columns[FollowUpDays]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Output].ExternalColumns[FollowUpDays]"
+                      lineageId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Output].Columns[FollowUpDays]"
+                      name="FollowUpDays"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Output].ExternalColumns[AR_Type_Cd]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      name="AR_Type_Cd" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Output].ExternalColumns[AR_Type_Desc]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      name="AR_Type_Desc" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Output].ExternalColumns[Claims_YN]"
+                      dataType="bool"
+                      name="Claims_YN" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Output].ExternalColumns[Charge_Interest_YN]"
+                      dataType="bool"
+                      name="Charge_Interest_YN" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Output].ExternalColumns[AR_Type_ID]"
+                      dataType="i4"
+                      name="AR_Type_ID" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Output].ExternalColumns[FollowUpDays]"
+                      dataType="i4"
+                      name="FollowUpDays" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Error Output].Columns[AR_Type_Cd]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      lineageId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Error Output].Columns[AR_Type_Cd]"
+                      name="AR_Type_Cd" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Error Output].Columns[AR_Type_Desc]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      lineageId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Error Output].Columns[AR_Type_Desc]"
+                      name="AR_Type_Desc" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Error Output].Columns[Claims_YN]"
+                      dataType="bool"
+                      lineageId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Error Output].Columns[Claims_YN]"
+                      name="Claims_YN" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Error Output].Columns[Charge_Interest_YN]"
+                      dataType="bool"
+                      lineageId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Error Output].Columns[Charge_Interest_YN]"
+                      name="Charge_Interest_YN" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Error Output].Columns[AR_Type_ID]"
+                      dataType="i4"
+                      lineageId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Error Output].Columns[AR_Type_ID]"
+                      name="AR_Type_ID" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Error Output].Columns[FollowUpDays]"
+                      dataType="i4"
+                      lineageId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Error Output].Columns[FollowUpDays]"
+                      name="FollowUpDays" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Staging\StgARType"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="StgARType"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[StgARType]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Staging\StgARType.Connections[OleDbConnection]"
+                  connectionManagerID="{69E26306-4194-4522-AFAC-84C61C8BCC29}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[DWSales BIUser]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load Staging\StgARType.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Staging\StgARType.Inputs[OLE DB Destination Input].Columns[AR_Type_Cd]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="2"
+                      cachedName="AR_Type_Cd"
+                      externalMetadataColumnId="Package\Load Staging\StgARType.Inputs[OLE DB Destination Input].ExternalColumns[AR_Type_Cd]"
+                      lineageId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Output].Columns[AR_Type_Cd]" />
+                    <inputColumn
+                      refId="Package\Load Staging\StgARType.Inputs[OLE DB Destination Input].Columns[AR_Type_Desc]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="30"
+                      cachedName="AR_Type_Desc"
+                      externalMetadataColumnId="Package\Load Staging\StgARType.Inputs[OLE DB Destination Input].ExternalColumns[AR_Type_Desc]"
+                      lineageId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Output].Columns[AR_Type_Desc]" />
+                    <inputColumn
+                      refId="Package\Load Staging\StgARType.Inputs[OLE DB Destination Input].Columns[Claims_YN]"
+                      cachedDataType="bool"
+                      cachedName="Claims_YN"
+                      externalMetadataColumnId="Package\Load Staging\StgARType.Inputs[OLE DB Destination Input].ExternalColumns[Claims_YN]"
+                      lineageId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Output].Columns[Claims_YN]" />
+                    <inputColumn
+                      refId="Package\Load Staging\StgARType.Inputs[OLE DB Destination Input].Columns[Charge_Interest_YN]"
+                      cachedDataType="bool"
+                      cachedName="Charge_Interest_YN"
+                      externalMetadataColumnId="Package\Load Staging\StgARType.Inputs[OLE DB Destination Input].ExternalColumns[Charge_Interest_YN]"
+                      lineageId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Output].Columns[Charge_Interest_YN]" />
+                    <inputColumn
+                      refId="Package\Load Staging\StgARType.Inputs[OLE DB Destination Input].Columns[AR_Type_ID]"
+                      cachedDataType="i4"
+                      cachedName="AR_Type_ID"
+                      externalMetadataColumnId="Package\Load Staging\StgARType.Inputs[OLE DB Destination Input].ExternalColumns[AR_Type_ID]"
+                      lineageId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Output].Columns[AR_Type_ID]" />
+                    <inputColumn
+                      refId="Package\Load Staging\StgARType.Inputs[OLE DB Destination Input].Columns[FollowUpDays]"
+                      cachedDataType="i4"
+                      cachedName="FollowUpDays"
+                      externalMetadataColumnId="Package\Load Staging\StgARType.Inputs[OLE DB Destination Input].ExternalColumns[FollowUpDays]"
+                      lineageId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Output].Columns[FollowUpDays]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\StgARType.Inputs[OLE DB Destination Input].ExternalColumns[AR_Type_Cd]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      name="AR_Type_Cd" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\StgARType.Inputs[OLE DB Destination Input].ExternalColumns[AR_Type_Desc]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      name="AR_Type_Desc" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\StgARType.Inputs[OLE DB Destination Input].ExternalColumns[Claims_YN]"
+                      dataType="bool"
+                      name="Claims_YN" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\StgARType.Inputs[OLE DB Destination Input].ExternalColumns[Charge_Interest_YN]"
+                      dataType="bool"
+                      name="Charge_Interest_YN" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\StgARType.Inputs[OLE DB Destination Input].ExternalColumns[AR_Type_ID]"
+                      dataType="i4"
+                      name="AR_Type_ID" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\StgARType.Inputs[OLE DB Destination Input].ExternalColumns[FollowUpDays]"
+                      dataType="i4"
+                      name="FollowUpDays" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Staging\StgARType.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load Staging\StgARType.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Staging\StgARType.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Staging\StgARType.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Staging\StgARType.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Staging\StgARType.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load Staging.Paths[OLE DB Source Output]"
+              endId="Package\Load Staging\StgARType.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Load Staging\ERP - ARType.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{50209260-4C92-4A39-BA31-E421AFBCFEF1}"
+      DTS:From="Package\Clear Staging"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Load Staging" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{15B4E73B-FD0B-48C6-86A2-6AE8EE20964B}"
+      DTS:From="Package\Load Staging"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Load DimARType" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="146,42"
+          Id="Package\Clear Staging"
+          TopLeft="301,42" />
+        <NodeLayout
+          Size="166,42"
+          Id="Package\Load DimARType"
+          TopLeft="279,203" />
+        <NodeLayout
+          Size="144,42"
+          Id="Package\Load Staging"
+          TopLeft="303,121" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="374.5,84">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37"
+              Start="0,0"
+              End="0,29.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="375,163">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-13,40"
+              Start="0,0"
+              End="-13,32.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16"
+                    Point2="0,20"
+                    Point3="-4,20" />
+                  <mssgle:LineSegment
+                    End="-9,20" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-9,20"
+                    Point2="-13,20"
+                    Point3="-13,24" />
+                  <mssgle:LineSegment
+                    End="-13,32.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Load DimARType">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="115,42"
+          Id="Package\Load DimARType\Lookup"
+          TopLeft="370,233" />
+        <NodeLayout
+          Size="150,42"
+          Id="Package\Load DimARType\Insert into Dim"
+          TopLeft="340,327" />
+        <NodeLayout
+          Size="135,42"
+          Id="Package\Load DimARType\StgARType"
+          TopLeft="354,52" />
+        <NodeLayout
+          Size="114,42"
+          Id="Package\Load DimARType\Update"
+          TopLeft="640,338" />
+        <NodeLayout
+          Size="158,42"
+          Id="Package\Load DimARType\Derived Column"
+          TopLeft="351,149" />
+        <EdgeLayout
+          Id="Package\Load DimARType.Paths[Derived Column Output]"
+          TopLeft="428.75,191">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,42"
+              Start="0,0"
+              End="0,34.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,34.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load DimARType.Paths[OLE DB Source Output]"
+          TopLeft="421.5,94">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="8.5,55"
+              Start="0,0"
+              End="8.5,47.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,23.5"
+                    Point2="0,27.5"
+                    Point3="4,27.5" />
+                  <mssgle:LineSegment
+                    End="4.5,27.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="4.5,27.5"
+                    Point2="8.5,27.5"
+                    Point3="8.5,31.5" />
+                  <mssgle:LineSegment
+                    End="8.5,47.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load DimARType.Paths[Lookup No Match Output]"
+          TopLeft="412.333333333333,275">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,52"
+              Start="0,0"
+              End="0,44.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,44.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-55.80638671875,16.4453125,111.6127734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load DimARType.Paths[Lookup Match Output]"
+          TopLeft="445.333333333333,275">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="251.666666666667,63"
+              Start="0,0"
+              End="251.666666666667,55.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.7186963979417" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,21.7186963979417"
+                    Point2="0,25.7186963979417"
+                    Point3="4,25.7186963979417" />
+                  <mssgle:LineSegment
+                    End="247.666666666667,25.7186963979417" />
+                  <mssgle:CubicBezierSegment
+                    Point1="247.666666666667,25.7186963979417"
+                    Point2="251.666666666667,25.7186963979417"
+                    Point3="251.666666666667,29.7186963979417" />
+                  <mssgle:LineSegment
+                    End="251.666666666667,55.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="77.6419466145833,30.7186963979417,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load DimARType\Lookup">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[DimARType]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load DimARType\StgARType">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load DimARType\Insert into Dim">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Load Staging">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="135,42"
+          Id="Package\Load Staging\StgARType"
+          TopLeft="405,214" />
+        <NodeLayout
+          Size="151,42"
+          Id="Package\Load Staging\ERP - ARType"
+          TopLeft="396,105" />
+        <EdgeLayout
+          Id="Package\Load Staging.Paths[OLE DB Source Output]"
+          TopLeft="472,147">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,67"
+              Start="0,0"
+              End="0,59.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,59.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Staging\ERP - ARType">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Staging\StgARType">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
