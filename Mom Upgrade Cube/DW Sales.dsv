@@ -1,4 +1,4 @@
-﻿<DataSourceView xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="451147f0-833c-4674-baca-19c0b71a3f6e" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+﻿<DataSourceView xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="709cba45-e8e2-4783-a840-6a3c6f9582cd" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
   <ID>DW Sales</ID>
   <Name>DW Sales</Name>
   <CreatedTimestamp>2018-12-14T01:24:51.41Z</CreatedTimestamp>
@@ -31,7 +31,7 @@
             <Name>_ALL_TABLES_</Name>
             <DiagramLayout>
               <dds>
-                <diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="MSDDS.Rectilinear" defaultlineroute="MSDDS.Rectilinear" version="7" nextobject="232" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="-673" scrolltop="17568" gridx="150" gridy="150" marginx="5000" marginy="5000" zoom="75" x="25400" y="13081" backcolor="16119285" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="0" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="1" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}">
+                <diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="MSDDS.Rectilinear" defaultlineroute="MSDDS.Rectilinear" version="7" nextobject="232" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="17360" scrolltop="22957" gridx="150" gridy="150" marginx="5000" marginy="5000" zoom="75" x="25400" y="13081" backcolor="16119285" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="0" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="1" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}">
                   <font>
                     <ddsxmlobjectstreamwrapper binary="010000009001b0300100065461686f6d61" />
                   </font>
@@ -1993,8 +1993,8 @@
 </DiagramLayout>
             <ShowRelationshipNames>False</ShowRelationshipNames>
             <UseDiagramDefaultLayout>True</UseDiagramDefaultLayout>
-            <DiagramViewPortLeft>-673</DiagramViewPortLeft>
-            <DiagramViewPortTop>17568</DiagramViewPortTop>
+            <DiagramViewPortLeft>17360</DiagramViewPortLeft>
+            <DiagramViewPortTop>22957</DiagramViewPortTop>
             <DiagramBoundingLeft>0</DiagramBoundingLeft>
             <DiagramBoundingTop>0</DiagramBoundingTop>
             <DiagramZoom>75</DiagramZoom>
@@ -2404,37 +2404,37 @@
             <xs:element name="dbo_FactSales" msprop:QueryBuilder="SpecificQueryBuilder" msprop:IsLogical="True" msprop:design-time-name="8e0fb984-755e-4c23-a425-7de0440bf169" msprop:QueryDefinition="SELECT        InvoiceNo, InvHLineNo, OrderNo, OrderLineNo, Style1, Style2, StyleColor, StyleDescription, FiscalYearNo, FiscalYearPeriod, OrderCategoryCode, ARTypeCode, CustomerNo, WarehouseNo, SeasonNo, DivisionNo, ShipToNo, &#xD;&#xA;                         CarrierNo, OrderTypeCode, SalesmanCode, SalesmanCode2, ReasonCode, CustomerPONo, OriginalRequestedShipDate, InvoiceDate, ShippingDate, DatingDate, SizeCode, StatusCode, SellingPackQty, OrderedQtyTotal, &#xD;&#xA;                         ShippedQtyTOtal, SggestedRetailPrice, SellingPrice, OriginalGrossAmount, OriginalNetAmount, UnitQtyShipped, UnitQtyOrdered, UnitQtyBO, &quot;Size&quot;, CreateDate, CreationDate, CaseQtyShipped, CaseQtyOrdered, CaseQtyBO, &#xD;&#xA;                         SizePackCode, UnitsPerPack, UnitAmountShipped, UnitAmountOrdered, UnitAmountBackOrdered, COGS, TermsCode, FreightCode, CoralReefFlag, CommissionAmount, AdjustmentFlag, FreeGoodsFlag&#xD;&#xA;FROM            dbo.FactSales&#xD;&#xA;WHERE        (InvoiceDate &gt;= '2021-01-01')" msprop:FriendlyName="FactSales" msprop:TableType="View" msprop:DbTableName="FactSales">
               <xs:complexType>
                 <xs:sequence>
-                  <xs:element name="InvoiceNo" msprop:FriendlyName="InvoiceNo" msprop:DbColumnName="InvoiceNo" msprop:design-time-name="cb46eaf9-0229-422f-8b54-6d6c054fc4ec">
+                  <xs:element name="InvoiceNo" msprop:FriendlyName="InvoiceNo" msprop:DbColumnName="InvoiceNo" msprop:design-time-name="cb46eaf9-0229-422f-8b54-6d6c054fc4ec" minOccurs="0">
                     <xs:simpleType>
                       <xs:restriction base="xs:string">
                         <xs:maxLength value="7" />
                       </xs:restriction>
                     </xs:simpleType>
                   </xs:element>
-                  <xs:element name="InvHLineNo" msprop:FriendlyName="InvHLineNo" msprop:DbColumnName="InvHLineNo" msprop:design-time-name="4b064c14-2e6b-47dc-a89f-c7d67c0aba4e" type="xs:int" />
-                  <xs:element name="OrderNo" msprop:FriendlyName="OrderNo" msprop:DbColumnName="OrderNo" msprop:design-time-name="4e2feba7-f279-4137-b2d4-82678b760c37">
+                  <xs:element name="InvHLineNo" msprop:FriendlyName="InvHLineNo" msprop:DbColumnName="InvHLineNo" msprop:design-time-name="4b064c14-2e6b-47dc-a89f-c7d67c0aba4e" type="xs:int" minOccurs="0" />
+                  <xs:element name="OrderNo" msprop:FriendlyName="OrderNo" msprop:DbColumnName="OrderNo" msprop:design-time-name="4e2feba7-f279-4137-b2d4-82678b760c37" minOccurs="0">
                     <xs:simpleType>
                       <xs:restriction base="xs:string">
                         <xs:maxLength value="7" />
                       </xs:restriction>
                     </xs:simpleType>
                   </xs:element>
-                  <xs:element name="OrderLineNo" msprop:FriendlyName="OrderLineNo" msprop:DbColumnName="OrderLineNo" msprop:design-time-name="944cd6f6-84c5-4011-bcfb-83476f8a0a43" type="xs:int" />
-                  <xs:element name="Style1" msprop:FriendlyName="Style1" msprop:DbColumnName="Style1" msprop:design-time-name="3a5bc9de-7de0-4fe0-a599-7211cd58731e">
+                  <xs:element name="OrderLineNo" msprop:FriendlyName="OrderLineNo" msprop:DbColumnName="OrderLineNo" msprop:design-time-name="944cd6f6-84c5-4011-bcfb-83476f8a0a43" type="xs:int" minOccurs="0" />
+                  <xs:element name="Style1" msprop:FriendlyName="Style1" msprop:DbColumnName="Style1" msprop:design-time-name="3a5bc9de-7de0-4fe0-a599-7211cd58731e" minOccurs="0">
                     <xs:simpleType>
                       <xs:restriction base="xs:string">
                         <xs:maxLength value="10" />
                       </xs:restriction>
                     </xs:simpleType>
                   </xs:element>
-                  <xs:element name="Style2" msprop:FriendlyName="Style2" msprop:DbColumnName="Style2" msprop:design-time-name="b32acfc2-b3dd-4510-8fec-064a61fa204a">
+                  <xs:element name="Style2" msprop:FriendlyName="Style2" msprop:DbColumnName="Style2" msprop:design-time-name="b32acfc2-b3dd-4510-8fec-064a61fa204a" minOccurs="0">
                     <xs:simpleType>
                       <xs:restriction base="xs:string">
                         <xs:maxLength value="8" />
                       </xs:restriction>
                     </xs:simpleType>
                   </xs:element>
-                  <xs:element name="StyleColor" msprop:FriendlyName="StyleColor" msprop:DbColumnName="StyleColor" msprop:design-time-name="751d75b7-3771-4bf6-bdc6-5890a24754c7">
+                  <xs:element name="StyleColor" msprop:FriendlyName="StyleColor" msprop:DbColumnName="StyleColor" msprop:design-time-name="751d75b7-3771-4bf6-bdc6-5890a24754c7" minOccurs="0">
                     <xs:simpleType>
                       <xs:restriction base="xs:string">
                         <xs:maxLength value="6" />
@@ -2599,7 +2599,7 @@
                   <xs:element name="UnitQtyShipped" msprop:FriendlyName="UnitQtyShipped" msprop:DbColumnName="UnitQtyShipped" msprop:design-time-name="4bd7fec6-5482-4aca-80db-68dd747f1b1e" type="xs:decimal" minOccurs="0" />
                   <xs:element name="UnitQtyOrdered" msprop:FriendlyName="UnitQtyOrdered" msprop:DbColumnName="UnitQtyOrdered" msprop:design-time-name="a760ab72-0216-4922-8531-cff190d0e723" type="xs:decimal" minOccurs="0" />
                   <xs:element name="UnitQtyBO" msprop:FriendlyName="UnitQtyBO" msprop:DbColumnName="UnitQtyBO" msprop:design-time-name="4de08c76-290d-426a-9464-86dd23b3fa80" type="xs:decimal" minOccurs="0" />
-                  <xs:element name="Size" msprop:FriendlyName="Size" msprop:DbColumnName="Size" msprop:design-time-name="9711b6ac-2a05-4c7d-b124-0b3056855c08">
+                  <xs:element name="Size" msprop:FriendlyName="Size" msprop:DbColumnName="Size" msprop:design-time-name="9711b6ac-2a05-4c7d-b124-0b3056855c08" minOccurs="0">
                     <xs:simpleType>
                       <xs:restriction base="xs:string">
                         <xs:maxLength value="6" />
@@ -3796,7 +3796,7 @@
             <xs:element name="dbo_DimShipTo" msprop:QueryBuilder="SpecificQueryBuilder" msprop:IsLogical="True" msprop:design-time-name="82f71eb2-0d34-4272-abe9-009345fda43b" msprop:QueryDefinition="SELECT CustomerNo, ActiveYN, WhrseNo, SalesmanCode, ShipToNo, ShipToName, ShipToAddress1, TerritoryCode, ShipToAddress2, ShipToCity, ShipToState, ShipToPostalCode, GEOCode, ShipToPriority, Salesman2Code, Salesman3Code, &#xD;&#xA;                  ShipToAddress3, CreateDate, ModifDate, HashCode, ActiveFlag, ShipToNo + '~' + ShipToName AS ShipTo&#xD;&#xA;FROM     dbo.DimShipTo&#xD;&#xA;WHERE  (ActiveFlag = 1)" msprop:FriendlyName="DimShipTo" msprop:TableType="View" msprop:DbTableName="DimShipTo">
               <xs:complexType>
                 <xs:sequence>
-                  <xs:element name="CustomerNo" msprop:FriendlyName="CustomerNo" msprop:DbColumnName="CustomerNo" msprop:design-time-name="e07ebb02-db26-4f67-8a46-179de7811202" minOccurs="0">
+                  <xs:element name="CustomerNo" msprop:FriendlyName="CustomerNo" msprop:DbColumnName="CustomerNo" msprop:design-time-name="e07ebb02-db26-4f67-8a46-179de7811202">
                     <xs:simpleType>
                       <xs:restriction base="xs:string">
                         <xs:maxLength value="6" />
@@ -3818,7 +3818,7 @@
                       </xs:restriction>
                     </xs:simpleType>
                   </xs:element>
-                  <xs:element name="ShipToNo" msprop:FriendlyName="ShipToNo" msprop:DbColumnName="ShipToNo" msprop:design-time-name="6b2547b4-34ce-47a8-83ab-010713a8a402" minOccurs="0">
+                  <xs:element name="ShipToNo" msprop:FriendlyName="ShipToNo" msprop:DbColumnName="ShipToNo" msprop:design-time-name="6b2547b4-34ce-47a8-83ab-010713a8a402">
                     <xs:simpleType>
                       <xs:restriction base="xs:string">
                         <xs:maxLength value="10" />
@@ -3905,15 +3905,15 @@
                   </xs:element>
                   <xs:element name="CreateDate" msprop:FriendlyName="CreateDate" msprop:DbColumnName="CreateDate" msprop:design-time-name="f4693aea-daf5-4fd5-bad4-c0ca88460969" type="xs:dateTime" minOccurs="0" />
                   <xs:element name="ModifDate" msprop:FriendlyName="ModifDate" msprop:DbColumnName="ModifDate" msprop:design-time-name="8646ed12-b49a-4897-b794-9bdf1d3515fe" type="xs:dateTime" minOccurs="0" />
-                  <xs:element name="HashCode" msprop:design-time-name="c6d44679-8c69-4eba-ab6a-ea37dbffbd8a" msprop:DbColumnName="HashCode" minOccurs="0">
+                  <xs:element name="HashCode" msprop:DbColumnName="HashCode" msprop:design-time-name="c6d44679-8c69-4eba-ab6a-ea37dbffbd8a" minOccurs="0">
                     <xs:simpleType>
                       <xs:restriction base="xs:string">
                         <xs:maxLength value="100" />
                       </xs:restriction>
                     </xs:simpleType>
                   </xs:element>
-                  <xs:element name="ActiveFlag" msprop:design-time-name="9399d081-48b7-4dd2-bd76-80a737492988" msprop:DbColumnName="ActiveFlag" type="xs:boolean" minOccurs="0" />
-                  <xs:element name="ShipTo" msprop:design-time-name="5c0f432e-8cce-467c-8fd0-812a14d4115c" msprop:DbColumnName="ShipTo" minOccurs="0">
+                  <xs:element name="ActiveFlag" msprop:DbColumnName="ActiveFlag" msprop:design-time-name="9399d081-48b7-4dd2-bd76-80a737492988" type="xs:boolean" minOccurs="0" />
+                  <xs:element name="ShipTo" msprop:DbColumnName="ShipTo" msprop:design-time-name="5c0f432e-8cce-467c-8fd0-812a14d4115c" minOccurs="0">
                     <xs:simpleType>
                       <xs:restriction base="xs:string">
                         <xs:maxLength value="71" />
@@ -4115,32 +4115,32 @@
                 </xs:sequence>
               </xs:complexType>
             </xs:element>
-            <xs:element name="dbo_FactBookings" msprop:QueryBuilder="SpecificQueryBuilder" msprop:IsLogical="True" msprop:design-time-name="d868b540-b8d4-487e-a0eb-34066fb05165" msprop:QueryDefinition="SELECT OrderNo, OrderLineNo, Style1, Style2, StyleColor, Description, OrderCategoryCode, CustomerNo, SeasonNo, DivisionNo, ShipToNo, CarrierNo, OrderTypeCode, SalesmanCode, Salesman2Code, Salesman3Code, SizeCode, SellingPackQty, CreationDate, ModifBy, ModifDate, StatusCode, OrderDate, StartDelDate, OrderDatingDate, EndDelDate, CustPONo, OHProcessStatus, &#xD;&#xA;         SuggestedRetail, SellingPrice, BalanceGrossAmount, BalanceNetAmount, BalanceBulkQty, OriginalBulkQty, OriginalGrossAmount, OriginalNetAmount, UnitQtyOrdered, UnitQtyBalance, [Size], WarehouseNo, CreateDate, CaseQtyOrder, CaseQtyBalance, OriginalOrderedQty, BalanceShipQty, UnitsPerPack, SizePackCode, UnitAmountOrdered, UnitAmountBalance, COGS, &#xD;&#xA;         TermsCode, CreditHoldCode, Priority, FreightCode, ReasonCode, CommissionAmount, PriceDifferenceAmount&#xD;&#xA;FROM  FactBookings&#xD;&#xA;WHERE (CreateDate &gt;= '2022-01-01')" msprop:FriendlyName="FactBookings" msprop:TableType="View" msprop:DbTableName="FactBookings">
+            <xs:element name="dbo_FactBookings" msprop:QueryBuilder="SpecificQueryBuilder" msprop:IsLogical="True" msprop:design-time-name="d868b540-b8d4-487e-a0eb-34066fb05165" msprop:QueryDefinition="SELECT OrderNo, OrderLineNo, Style1, Style2, StyleColor, Description, OrderCategoryCode, CustomerNo, SeasonNo, DivisionNo, ShipToNo, CarrierNo, OrderTypeCode, SalesmanCode, Salesman2Code, Salesman3Code, SizeCode, SellingPackQty, &#xD;&#xA;                  CreationDate, ModifBy, ModifDate, StatusCode, OrderDate, StartDelDate, OrderDatingDate, EndDelDate, CustPONo, OHProcessStatus, SuggestedRetail, SellingPrice, BalanceGrossAmount, BalanceNetAmount, BalanceBulkQty, &#xD;&#xA;                  OriginalBulkQty, OriginalGrossAmount, OriginalNetAmount, UnitQtyOrdered, UnitQtyBalance, &quot;Size&quot;, WarehouseNo, CreateDate, CaseQtyOrder, CaseQtyBalance, OriginalOrderedQty, BalanceShipQty, UnitsPerPack, SizePackCode, &#xD;&#xA;                  UnitAmountOrdered, UnitAmountBalance, COGS, TermsCode, CreditHoldCode, Priority, FreightCode, ReasonCode, CommissionAmount, PriceDifferenceAmount&#xD;&#xA;FROM     dbo.FactBookings&#xD;&#xA;WHERE  (CreationDate &gt;= '2024-01-01')" msprop:FriendlyName="FactBookings" msprop:TableType="View" msprop:DbTableName="FactBookings">
               <xs:complexType>
                 <xs:sequence>
-                  <xs:element name="OrderNo" msprop:FriendlyName="OrderNo" msprop:DbColumnName="OrderNo" msprop:design-time-name="543696a8-c726-40f0-9951-6e9c358f1110">
+                  <xs:element name="OrderNo" msprop:FriendlyName="OrderNo" msprop:DbColumnName="OrderNo" msprop:design-time-name="543696a8-c726-40f0-9951-6e9c358f1110" minOccurs="0">
                     <xs:simpleType>
                       <xs:restriction base="xs:string">
                         <xs:maxLength value="7" />
                       </xs:restriction>
                     </xs:simpleType>
                   </xs:element>
-                  <xs:element name="OrderLineNo" msprop:FriendlyName="OrderLineNo" msprop:DbColumnName="OrderLineNo" msprop:design-time-name="25f30371-1749-412a-85b7-8d5cf907d1fa" type="xs:int" />
-                  <xs:element name="Style1" msprop:FriendlyName="Style1" msprop:DbColumnName="Style1" msprop:design-time-name="06cf957b-a523-4117-813b-cf558c06b5ec">
+                  <xs:element name="OrderLineNo" msprop:FriendlyName="OrderLineNo" msprop:DbColumnName="OrderLineNo" msprop:design-time-name="25f30371-1749-412a-85b7-8d5cf907d1fa" type="xs:int" minOccurs="0" />
+                  <xs:element name="Style1" msprop:FriendlyName="Style1" msprop:DbColumnName="Style1" msprop:design-time-name="06cf957b-a523-4117-813b-cf558c06b5ec" minOccurs="0">
                     <xs:simpleType>
                       <xs:restriction base="xs:string">
                         <xs:maxLength value="10" />
                       </xs:restriction>
                     </xs:simpleType>
                   </xs:element>
-                  <xs:element name="Style2" msprop:FriendlyName="Style2" msprop:DbColumnName="Style2" msprop:design-time-name="9102fac3-648e-4025-bb71-84101bb5489e">
+                  <xs:element name="Style2" msprop:FriendlyName="Style2" msprop:DbColumnName="Style2" msprop:design-time-name="9102fac3-648e-4025-bb71-84101bb5489e" minOccurs="0">
                     <xs:simpleType>
                       <xs:restriction base="xs:string">
                         <xs:maxLength value="8" />
                       </xs:restriction>
                     </xs:simpleType>
                   </xs:element>
-                  <xs:element name="StyleColor" msprop:FriendlyName="StyleColor" msprop:DbColumnName="StyleColor" msprop:design-time-name="369831d1-b7d2-4a86-8d58-e47043fcfec4">
+                  <xs:element name="StyleColor" msprop:FriendlyName="StyleColor" msprop:DbColumnName="StyleColor" msprop:design-time-name="369831d1-b7d2-4a86-8d58-e47043fcfec4" minOccurs="0">
                     <xs:simpleType>
                       <xs:restriction base="xs:string">
                         <xs:maxLength value="6" />
@@ -4306,7 +4306,7 @@
                   <xs:element name="OriginalNetAmount" msprop:FriendlyName="OriginalNetAmount" msprop:DbColumnName="OriginalNetAmount" msprop:design-time-name="171ba4e9-e55b-408d-8bb7-b0ec63c89c7e" type="xs:decimal" minOccurs="0" />
                   <xs:element name="UnitQtyOrdered" msprop:FriendlyName="UnitQtyOrdered" msprop:DbColumnName="UnitQtyOrdered" msprop:design-time-name="2409fbb0-3037-46ff-9418-1eb6e54686dd" type="xs:decimal" minOccurs="0" />
                   <xs:element name="UnitQtyBalance" msprop:FriendlyName="UnitQtyBalance" msprop:DbColumnName="UnitQtyBalance" msprop:design-time-name="8c107c3d-616c-4a90-b465-0ff99f6eaad3" type="xs:decimal" minOccurs="0" />
-                  <xs:element name="Size" msprop:FriendlyName="Size" msprop:DbColumnName="Size" msprop:design-time-name="ba6265c9-f8b3-4eb9-a5da-2d99173425ac">
+                  <xs:element name="Size" msprop:FriendlyName="Size" msprop:DbColumnName="Size" msprop:design-time-name="ba6265c9-f8b3-4eb9-a5da-2d99173425ac" minOccurs="0">
                     <xs:simpleType>
                       <xs:restriction base="xs:string">
                         <xs:maxLength value="6" />
@@ -5512,7 +5512,7 @@
                 </xs:sequence>
               </xs:complexType>
             </xs:element>
-            <xs:element name="DimWarehouse" msprop:QueryBuilder="SpecificQueryBuilder" msprop:IsLogical="True" msprop:design-time-name="678fc451-34e0-4de1-8d22-19ac06519254" msprop:Description="" msprop:QueryDefinition="SELECT DISTINCT WarehouseNo&#xD;&#xA;FROM  (SELECT DISTINCT WarehouseNo&#xD;&#xA;         FROM  FactBookings&#xD;&#xA;         UNION ALL&#xD;&#xA;         SELECT DISTINCT WarehouseNo&#xD;&#xA;         FROM  FactInventory&#xD;&#xA;         UNION ALL&#xD;&#xA;         SELECT DISTINCT WarehouseNo&#xD;&#xA;         FROM  FactOrders&#xD;&#xA;         UNION ALL&#xD;&#xA;         SELECT DISTINCT WhrseNo&#xD;&#xA;         FROM  FactPurchaseOrders&#xD;&#xA;         UNION ALL&#xD;&#xA;         SELECT DISTINCT WhrseNo&#xD;&#xA;         FROM  FactReceiving&#xD;&#xA;         UNION ALL&#xD;&#xA;         SELECT DISTINCT WarehouseNo&#xD;&#xA;         FROM  FactSales) AS a" msprop:FriendlyName="DimWarehouse" msprop:TableType="View" msprop:DbTableName="DimWarehouse">
+            <xs:element name="DimWarehouse" msprop:IsLogical="True" msprop:QueryBuilder="SpecificQueryBuilder" msprop:Description="" msprop:design-time-name="678fc451-34e0-4de1-8d22-19ac06519254" msprop:QueryDefinition="SELECT DISTINCT WarehouseNo&#xD;&#xA;FROM  (SELECT DISTINCT WarehouseNo&#xD;&#xA;         FROM  FactBookings&#xD;&#xA;         UNION ALL&#xD;&#xA;         SELECT DISTINCT WarehouseNo&#xD;&#xA;         FROM  FactInventory&#xD;&#xA;         UNION ALL&#xD;&#xA;         SELECT DISTINCT WarehouseNo&#xD;&#xA;         FROM  FactOrders&#xD;&#xA;         UNION ALL&#xD;&#xA;         SELECT DISTINCT WhrseNo&#xD;&#xA;         FROM  FactPurchaseOrders&#xD;&#xA;         UNION ALL&#xD;&#xA;         SELECT DISTINCT WhrseNo&#xD;&#xA;         FROM  FactReceiving&#xD;&#xA;         UNION ALL&#xD;&#xA;         SELECT DISTINCT WarehouseNo&#xD;&#xA;         FROM  FactSales) AS a" msprop:FriendlyName="DimWarehouse" msprop:TableType="View" msprop:DbTableName="DimWarehouse">
               <xs:complexType>
                 <xs:sequence>
                   <xs:element name="WarehouseNo" msdata:ReadOnly="true" msprop:FriendlyName="WarehouseNo" msprop:DbColumnName="WarehouseNo" msprop:design-time-name="244451fb-bdaa-4c96-9e11-da5129e12dbf" minOccurs="0">
