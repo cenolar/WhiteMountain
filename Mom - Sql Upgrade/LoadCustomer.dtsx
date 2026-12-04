@@ -7,12 +7,12 @@
   DTS:CreatorName="SURFACEBOOK2\cenol"
   DTS:DTSID="{FC4D312C-B584-463A-AC83-70A56FA67E08}"
   DTS:ExecutableType="Microsoft.Package"
-  DTS:LastModifiedProductVersion="16.0.5467.0"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
   DTS:LocaleID="1033"
   DTS:ObjectName="LoadCustomer"
   DTS:PackageType="5"
-  DTS:VersionBuild="23"
-  DTS:VersionGUID="{2A6509D1-3060-4506-B23E-CDFADF03E5E8}">
+  DTS:VersionBuild="27"
+  DTS:VersionGUID="{4B89DACE-2697-4425-876B-42F01A1CB171}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -168,7 +168,7 @@
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -265,7 +265,7 @@
                       refId="Package\Load DimShip\Dimension.Inputs[OLE DB Destination Input].Columns[ShipToAddress1]"
                       cachedCodepage="1252"
                       cachedDataType="str"
-                      cachedLength="60"
+                      cachedLength="255"
                       cachedName="ShipToAddress1"
                       externalMetadataColumnId="Package\Load DimShip\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[ShipToAddress1]"
                       lineageId="Package\Load DimShip\Staging.Outputs[OLE DB Source Output].Columns[ShipToAddress1]" />
@@ -281,7 +281,7 @@
                       refId="Package\Load DimShip\Dimension.Inputs[OLE DB Destination Input].Columns[ShipToAddress2]"
                       cachedCodepage="1252"
                       cachedDataType="str"
-                      cachedLength="60"
+                      cachedLength="255"
                       cachedName="ShipToAddress2"
                       externalMetadataColumnId="Package\Load DimShip\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[ShipToAddress2]"
                       lineageId="Package\Load DimShip\Staging.Outputs[OLE DB Source Output].Columns[ShipToAddress2]" />
@@ -394,7 +394,7 @@
                       refId="Package\Load DimShip\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[ShipToAddress1]"
                       codePage="1252"
                       dataType="str"
-                      length="60"
+                      length="255"
                       name="ShipToAddress1" />
                     <externalMetadataColumn
                       refId="Package\Load DimShip\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[TerritoryCode]"
@@ -406,7 +406,7 @@
                       refId="Package\Load DimShip\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[ShipToAddress2]"
                       codePage="1252"
                       dataType="str"
-                      length="60"
+                      length="255"
                       name="ShipToAddress2" />
                     <externalMetadataColumn
                       refId="Package\Load DimShip\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[ShipToCity]"
@@ -462,6 +462,15 @@
                       refId="Package\Load DimShip\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[ModifDate]"
                       dataType="dbTimeStamp"
                       name="ModifDate" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimShip\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[HashCode]"
+                      dataType="wstr"
+                      length="100"
+                      name="HashCode" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimShip\Dimension.Inputs[OLE DB Destination Input].ExternalColumns[ActiveFlag]"
+                      dataType="bool"
+                      name="ActiveFlag" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -504,13 +513,13 @@
                   description="Specifies the SQL statement that generates the lookup table."
                   expressionType="Notify"
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from [dbo].[DimShipTo]</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from [dbo].[DimShipTo]</property>
                 <property
                   dataType="System.String"
                   description="Specifies a SQL statement that uses parameters to generate the lookup table."
                   expressionType="Notify"
                   name="SqlCommandParam"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from (select * from [dbo].[DimShipTo]) [refTable]
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from (select * from [dbo].[DimShipTo]) [refTable]
 where [refTable].[CustomerNo] = ? and [refTable].[ShipToNo] = ?</property>
                 <property
                   dataType="System.Int32"
@@ -694,7 +703,7 @@ where [refTable].[CustomerNo] = ? and [refTable].[ShipToNo] = ?</property>
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
                 <property
                   dataType="System.String"
                   description="The variable that contains the SQL command to be executed."
@@ -801,7 +810,7 @@ where [refTable].[CustomerNo] = ? and [refTable].[ShipToNo] = ?</property>
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
                       externalMetadataColumnId="Package\Load DimShip\Staging.Outputs[OLE DB Source Output].ExternalColumns[ShipToAddress1]"
-                      length="60"
+                      length="255"
                       lineageId="Package\Load DimShip\Staging.Outputs[OLE DB Source Output].Columns[ShipToAddress1]"
                       name="ShipToAddress1"
                       truncationRowDisposition="FailComponent" />
@@ -823,7 +832,7 @@ where [refTable].[CustomerNo] = ? and [refTable].[ShipToNo] = ?</property>
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
                       externalMetadataColumnId="Package\Load DimShip\Staging.Outputs[OLE DB Source Output].ExternalColumns[ShipToAddress2]"
-                      length="60"
+                      length="255"
                       lineageId="Package\Load DimShip\Staging.Outputs[OLE DB Source Output].Columns[ShipToAddress2]"
                       name="ShipToAddress2"
                       truncationRowDisposition="FailComponent" />
@@ -913,6 +922,16 @@ where [refTable].[CustomerNo] = ? and [refTable].[ShipToNo] = ?</property>
                       lineageId="Package\Load DimShip\Staging.Outputs[OLE DB Source Output].Columns[ShipToAddress3]"
                       name="ShipToAddress3"
                       truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load DimShip\Staging.Outputs[OLE DB Source Output].Columns[HashCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimShip\Staging.Outputs[OLE DB Source Output].ExternalColumns[HashCode]"
+                      length="100"
+                      lineageId="Package\Load DimShip\Staging.Outputs[OLE DB Source Output].Columns[HashCode]"
+                      name="HashCode"
+                      truncationRowDisposition="FailComponent" />
                   </outputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -954,7 +973,7 @@ where [refTable].[CustomerNo] = ? and [refTable].[ShipToNo] = ?</property>
                       refId="Package\Load DimShip\Staging.Outputs[OLE DB Source Output].ExternalColumns[ShipToAddress1]"
                       codePage="1252"
                       dataType="str"
-                      length="60"
+                      length="255"
                       name="ShipToAddress1" />
                     <externalMetadataColumn
                       refId="Package\Load DimShip\Staging.Outputs[OLE DB Source Output].ExternalColumns[TerritoryCode]"
@@ -966,7 +985,7 @@ where [refTable].[CustomerNo] = ? and [refTable].[ShipToNo] = ?</property>
                       refId="Package\Load DimShip\Staging.Outputs[OLE DB Source Output].ExternalColumns[ShipToAddress2]"
                       codePage="1252"
                       dataType="str"
-                      length="60"
+                      length="255"
                       name="ShipToAddress2" />
                     <externalMetadataColumn
                       refId="Package\Load DimShip\Staging.Outputs[OLE DB Source Output].ExternalColumns[ShipToCity]"
@@ -1014,6 +1033,11 @@ where [refTable].[CustomerNo] = ? and [refTable].[ShipToNo] = ?</property>
                       dataType="str"
                       length="60"
                       name="ShipToAddress3" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimShip\Staging.Outputs[OLE DB Source Output].ExternalColumns[HashCode]"
+                      dataType="wstr"
+                      length="100"
+                      name="HashCode" />
                   </externalMetadataColumns>
                 </output>
                 <output
@@ -1065,7 +1089,7 @@ where [refTable].[CustomerNo] = ? and [refTable].[ShipToNo] = ?</property>
                       refId="Package\Load DimShip\Staging.Outputs[OLE DB Source Error Output].Columns[ShipToAddress1]"
                       codePage="1252"
                       dataType="str"
-                      length="60"
+                      length="255"
                       lineageId="Package\Load DimShip\Staging.Outputs[OLE DB Source Error Output].Columns[ShipToAddress1]"
                       name="ShipToAddress1" />
                     <outputColumn
@@ -1079,7 +1103,7 @@ where [refTable].[CustomerNo] = ? and [refTable].[ShipToNo] = ?</property>
                       refId="Package\Load DimShip\Staging.Outputs[OLE DB Source Error Output].Columns[ShipToAddress2]"
                       codePage="1252"
                       dataType="str"
-                      length="60"
+                      length="255"
                       lineageId="Package\Load DimShip\Staging.Outputs[OLE DB Source Error Output].Columns[ShipToAddress2]"
                       name="ShipToAddress2" />
                     <outputColumn
@@ -1137,6 +1161,12 @@ where [refTable].[CustomerNo] = ? and [refTable].[ShipToNo] = ?</property>
                       lineageId="Package\Load DimShip\Staging.Outputs[OLE DB Source Error Output].Columns[ShipToAddress3]"
                       name="ShipToAddress3" />
                     <outputColumn
+                      refId="Package\Load DimShip\Staging.Outputs[OLE DB Source Error Output].Columns[HashCode]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Load DimShip\Staging.Outputs[OLE DB Source Error Output].Columns[HashCode]"
+                      name="HashCode" />
+                    <outputColumn
                       refId="Package\Load DimShip\Staging.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
                       dataType="i4"
                       lineageId="Package\Load DimShip\Staging.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
@@ -1171,7 +1201,7 @@ where [refTable].[CustomerNo] = ? and [refTable].[ShipToNo] = ?</property>
                   description="The SQL command to be executed."
                   expressionType="Notify"
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">update DimShipTo
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">update DimShipTo
 set ModifDate = ?
 where CustomerNo = ?
 and ShipToNo = ?</property>
@@ -1549,7 +1579,7 @@ and ShipToNo = ?</property>
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -1953,14 +1983,14 @@ and ShipToNo = ?</property>
                   description="Specifies the SQL statement that generates the lookup table."
                   expressionType="Notify"
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select CustomerNo, HashCode
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select CustomerNo, HashCode
 from DimSoldTo</property>
                 <property
                   dataType="System.String"
                   description="Specifies a SQL statement that uses parameters to generate the lookup table."
                   expressionType="Notify"
                   name="SqlCommandParam"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from (select CustomerNo, HashCode
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from (select CustomerNo, HashCode
 from DimSoldTo) [refTable]
 where [refTable].[CustomerNo] = ?</property>
                 <property
@@ -2126,7 +2156,7 @@ where [refTable].[CustomerNo] = ?</property>
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
                 <property
                   dataType="System.String"
                   description="The variable that contains the SQL command to be executed."
@@ -2744,7 +2774,7 @@ where [refTable].[CustomerNo] = ?</property>
                   description="The SQL command to be executed."
                   expressionType="Notify"
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">update DimSoldTo
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">update DimSoldTo
 set ModifDate = ?
 where CustomerNo = ?</property>
                 <property
@@ -2914,7 +2944,7 @@ where CustomerNo = ?</property>
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">--dbo.customer
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">--dbo.customer
 
 SELECT [Customer_No]
       ,[Customer_Name]
@@ -3047,7 +3077,7 @@ HASHBYTES('SHA2_256',
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
                       externalMetadataColumnId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[Customer_Address1]"
-                      length="60"
+                      length="255"
                       lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[Customer_Address1]"
                       name="Customer_Address1"
                       truncationRowDisposition="FailComponent" />
@@ -3058,7 +3088,7 @@ HASHBYTES('SHA2_256',
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
                       externalMetadataColumnId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[Customer_Address2]"
-                      length="60"
+                      length="255"
                       lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[Customer_Address2]"
                       name="Customer_Address2"
                       truncationRowDisposition="FailComponent" />
@@ -3283,13 +3313,13 @@ HASHBYTES('SHA2_256',
                       refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[Customer_Address1]"
                       codePage="1252"
                       dataType="str"
-                      length="60"
+                      length="255"
                       name="Customer_Address1" />
                     <externalMetadataColumn
                       refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[Customer_Address2]"
                       codePage="1252"
                       dataType="str"
-                      length="60"
+                      length="255"
                       name="Customer_Address2" />
                     <externalMetadataColumn
                       refId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].ExternalColumns[Customer_City]"
@@ -3424,14 +3454,14 @@ HASHBYTES('SHA2_256',
                       refId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[Customer_Address1]"
                       codePage="1252"
                       dataType="str"
-                      length="60"
+                      length="255"
                       lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[Customer_Address1]"
                       name="Customer_Address1" />
                     <outputColumn
                       refId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[Customer_Address2]"
                       codePage="1252"
                       dataType="str"
-                      length="60"
+                      length="255"
                       lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Error Output].Columns[Customer_Address2]"
                       name="Customer_Address2" />
                     <outputColumn
@@ -3596,7 +3626,7 @@ HASHBYTES('SHA2_256',
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT [Customer_No]
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT [Customer_No]
       ,[Shipto_No]
       ,[Shipto_Name]
       ,[Shipto_Address1]
@@ -3755,7 +3785,7 @@ HASHBYTES('SHA2_256',
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
                       externalMetadataColumnId="Package\Load Staging\ERP 1.Outputs[OLE DB Source Output].ExternalColumns[Shipto_Address1]"
-                      length="60"
+                      length="255"
                       lineageId="Package\Load Staging\ERP 1.Outputs[OLE DB Source Output].Columns[Shipto_Address1]"
                       name="Shipto_Address1"
                       truncationRowDisposition="FailComponent" />
@@ -3777,7 +3807,7 @@ HASHBYTES('SHA2_256',
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
                       externalMetadataColumnId="Package\Load Staging\ERP 1.Outputs[OLE DB Source Output].ExternalColumns[Shipto_Address2]"
-                      length="60"
+                      length="255"
                       lineageId="Package\Load Staging\ERP 1.Outputs[OLE DB Source Output].Columns[Shipto_Address2]"
                       name="Shipto_Address2"
                       truncationRowDisposition="FailComponent" />
@@ -3908,7 +3938,7 @@ HASHBYTES('SHA2_256',
                       refId="Package\Load Staging\ERP 1.Outputs[OLE DB Source Output].ExternalColumns[Shipto_Address1]"
                       codePage="1252"
                       dataType="str"
-                      length="60"
+                      length="255"
                       name="Shipto_Address1" />
                     <externalMetadataColumn
                       refId="Package\Load Staging\ERP 1.Outputs[OLE DB Source Output].ExternalColumns[Territory_Cd]"
@@ -3920,7 +3950,7 @@ HASHBYTES('SHA2_256',
                       refId="Package\Load Staging\ERP 1.Outputs[OLE DB Source Output].ExternalColumns[Shipto_Address2]"
                       codePage="1252"
                       dataType="str"
-                      length="60"
+                      length="255"
                       name="Shipto_Address2" />
                     <externalMetadataColumn
                       refId="Package\Load Staging\ERP 1.Outputs[OLE DB Source Output].ExternalColumns[Shipto_City]"
@@ -4000,7 +4030,7 @@ HASHBYTES('SHA2_256',
                       refId="Package\Load Staging\ERP 1.Outputs[OLE DB Source Error Output].Columns[Shipto_Address1]"
                       codePage="1252"
                       dataType="str"
-                      length="60"
+                      length="255"
                       lineageId="Package\Load Staging\ERP 1.Outputs[OLE DB Source Error Output].Columns[Shipto_Address1]"
                       name="Shipto_Address1" />
                     <outputColumn
@@ -4014,7 +4044,7 @@ HASHBYTES('SHA2_256',
                       refId="Package\Load Staging\ERP 1.Outputs[OLE DB Source Error Output].Columns[Shipto_Address2]"
                       codePage="1252"
                       dataType="str"
-                      length="60"
+                      length="255"
                       lineageId="Package\Load Staging\ERP 1.Outputs[OLE DB Source Error Output].Columns[Shipto_Address2]"
                       name="Shipto_Address2" />
                     <outputColumn
@@ -4132,7 +4162,7 @@ HASHBYTES('SHA2_256',
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -4207,7 +4237,7 @@ HASHBYTES('SHA2_256',
                       refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].Columns[Customer_Address1]"
                       cachedCodepage="1252"
                       cachedDataType="str"
-                      cachedLength="60"
+                      cachedLength="255"
                       cachedName="Customer_Address1"
                       externalMetadataColumnId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[CustomerAddress1]"
                       lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[Customer_Address1]" />
@@ -4215,7 +4245,7 @@ HASHBYTES('SHA2_256',
                       refId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].Columns[Customer_Address2]"
                       cachedCodepage="1252"
                       cachedDataType="str"
-                      cachedLength="60"
+                      cachedLength="255"
                       cachedName="Customer_Address2"
                       externalMetadataColumnId="Package\Load Staging\Staging.Inputs[OLE DB Destination Input].ExternalColumns[CustomerAddress2]"
                       lineageId="Package\Load Staging\ERP.Outputs[OLE DB Source Output].Columns[Customer_Address2]" />
@@ -4545,7 +4575,7 @@ HASHBYTES('SHA2_256',
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -4642,7 +4672,7 @@ HASHBYTES('SHA2_256',
                       refId="Package\Load Staging\Staging 1.Inputs[OLE DB Destination Input].Columns[Shipto_Address1]"
                       cachedCodepage="1252"
                       cachedDataType="str"
-                      cachedLength="60"
+                      cachedLength="255"
                       cachedName="Shipto_Address1"
                       externalMetadataColumnId="Package\Load Staging\Staging 1.Inputs[OLE DB Destination Input].ExternalColumns[ShipToAddress1]"
                       lineageId="Package\Load Staging\ERP 1.Outputs[OLE DB Source Output].Columns[Shipto_Address1]" />
@@ -4658,7 +4688,7 @@ HASHBYTES('SHA2_256',
                       refId="Package\Load Staging\Staging 1.Inputs[OLE DB Destination Input].Columns[Shipto_Address2]"
                       cachedCodepage="1252"
                       cachedDataType="str"
-                      cachedLength="60"
+                      cachedLength="255"
                       cachedName="Shipto_Address2"
                       externalMetadataColumnId="Package\Load Staging\Staging 1.Inputs[OLE DB Destination Input].ExternalColumns[ShipToAddress2]"
                       lineageId="Package\Load Staging\ERP 1.Outputs[OLE DB Source Output].Columns[Shipto_Address2]" />
@@ -4765,7 +4795,7 @@ HASHBYTES('SHA2_256',
                       refId="Package\Load Staging\Staging 1.Inputs[OLE DB Destination Input].ExternalColumns[ShipToAddress1]"
                       codePage="1252"
                       dataType="str"
-                      length="60"
+                      length="255"
                       name="ShipToAddress1" />
                     <externalMetadataColumn
                       refId="Package\Load Staging\Staging 1.Inputs[OLE DB Destination Input].ExternalColumns[TerritoryCode]"
@@ -4777,7 +4807,7 @@ HASHBYTES('SHA2_256',
                       refId="Package\Load Staging\Staging 1.Inputs[OLE DB Destination Input].ExternalColumns[ShipToAddress2]"
                       codePage="1252"
                       dataType="str"
-                      length="60"
+                      length="255"
                       name="ShipToAddress2" />
                     <externalMetadataColumn
                       refId="Package\Load Staging\Staging 1.Inputs[OLE DB Destination Input].ExternalColumns[ShipToCity]"
@@ -4825,6 +4855,11 @@ HASHBYTES('SHA2_256',
                       dataType="str"
                       length="60"
                       name="ShipToAddress3" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging\Staging 1.Inputs[OLE DB Destination Input].ExternalColumns[HashCode]"
+                      dataType="wstr"
+                      length="100"
+                      name="HashCode" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -4917,7 +4952,7 @@ HASHBYTES('SHA2_256',
           Id="Package\Load DimShip"
           TopLeft="275,300" />
         <NodeLayout
-          Size="161,42"
+          Size="161.333333333334,42"
           Id="Package\Load DimSoldTo"
           TopLeft="279,203" />
         <NodeLayout
@@ -5023,7 +5058,7 @@ HASHBYTES('SHA2_256',
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="131,42"
+          Size="130.666666666667,42"
           Id="Package\Load DimShip\Dimension"
           TopLeft="304,370" />
         <NodeLayout
@@ -5039,7 +5074,7 @@ HASHBYTES('SHA2_256',
           Id="Package\Load DimShip\Derived Column"
           TopLeft="351,149" />
         <NodeLayout
-          Size="115,42"
+          Size="114.666666666667,42"
           Id="Package\Load DimShip\Lookup"
           TopLeft="370,233" />
         <EdgeLayout
@@ -5228,21 +5263,25 @@ HASHBYTES('SHA2_256',
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="131,42"
-          Id="Package\Load DimSoldTo\Dimension"
-          TopLeft="300,345" />
+          Size="116,42"
+          Id="Package\Load DimSoldTo\Staging"
+          TopLeft="354,52" />
         <NodeLayout
           Size="158,42"
           Id="Package\Load DimSoldTo\Derived Column"
           TopLeft="351,149" />
         <NodeLayout
+          Size="131,42"
+          Id="Package\Load DimSoldTo\Dimension"
+          TopLeft="300,345" />
+        <NodeLayout
           Size="115,42"
           Id="Package\Load DimSoldTo\Lookup"
           TopLeft="370,233" />
         <NodeLayout
-          Size="116,42"
-          Id="Package\Load DimSoldTo\Staging"
-          TopLeft="354,52" />
+          Size="155,42"
+          Id="Package\Load DimSoldTo\Conditional Split"
+          TopLeft="593,209" />
         <NodeLayout
           Size="114,42"
           Id="Package\Load DimSoldTo\Update"
@@ -5278,7 +5317,9 @@ HASHBYTES('SHA2_256',
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -5318,32 +5359,6 @@ HASHBYTES('SHA2_256',
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load DimSoldTo.Paths[Derived Column Output]"
-          TopLeft="428.75,191">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,42"
-              Start="0,0"
-              End="0,34.5">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,34.5" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="155,42"
-          Id="Package\Load DimSoldTo\Conditional Split"
-          TopLeft="593,209" />
-        <EdgeLayout
           Id="Package\Load DimSoldTo.Paths[Lookup Match Output]"
           TopLeft="485,254">
           <EdgeLayout.Curve>
@@ -5376,6 +5391,30 @@ HASHBYTES('SHA2_256',
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
               BoundingBox="5.80861328125,1,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load DimSoldTo.Paths[Derived Column Output]"
+          TopLeft="428.75,191">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,42"
+              Start="0,0"
+              End="0,34.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,34.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
@@ -5432,29 +5471,6 @@ HASHBYTES('SHA2_256',
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Load DimSoldTo\Lookup">
-    <Properties>
-      <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:boolean">false</Value>
-      </Property>
-      <Property>
-        <Name>UsedTableName</Name>
-        <Value
-          type="q3:string"></Value>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q4:int">0</Value>
-      </Property>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
     design-time-name="Package\Load DimSoldTo\Dimension">
     <Properties>
       <Property>
@@ -5467,27 +5483,50 @@ HASHBYTES('SHA2_256',
       </Property>
     </Properties>
   </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load DimSoldTo\Lookup">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
   <TaskHost
     design-time-name="Package\Load Staging">
     <LayoutInfo>
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="116,42"
-          Id="Package\Load Staging\Staging"
-          TopLeft="405,214" />
+          Size="102,42"
+          Id="Package\Load Staging\ERP 1"
+          TopLeft="608,107" />
         <NodeLayout
           Size="116,42"
           Id="Package\Load Staging\Staging 1"
           TopLeft="617,216" />
         <NodeLayout
           Size="102,42"
-          Id="Package\Load Staging\ERP 1"
-          TopLeft="608,107" />
-        <NodeLayout
-          Size="102,42"
           Id="Package\Load Staging\ERP"
           TopLeft="396,105" />
+        <NodeLayout
+          Size="116,42"
+          Id="Package\Load Staging\Staging"
+          TopLeft="405,214" />
         <EdgeLayout
           Id="Package\Load Staging.Paths[OLE DB Source Output1]"
           TopLeft="447,147">
@@ -5560,15 +5599,10 @@ HASHBYTES('SHA2_256',
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Load Staging\Staging">
+    design-time-name="Package\Load Staging\ERP 1">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
@@ -5586,15 +5620,20 @@ HASHBYTES('SHA2_256',
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Load Staging\ERP 1">
+    design-time-name="Package\Load Staging\ERP">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
       </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Load Staging\ERP">
+    design-time-name="Package\Load Staging\Staging">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>

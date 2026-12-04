@@ -1,4 +1,4 @@
-﻿<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="8f5fa8ee-f6fc-4e39-9db6-0874ee58cb70" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+﻿<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="03012ea8-989a-4d6f-9708-4f0c40949e8d" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
   <ID>Customer</ID>
   <Name>Customer</Name>
   <CreatedTimestamp>2018-12-17T13:59:52.64Z</CreatedTimestamp>
@@ -8,9 +8,9 @@
       <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramLayout</Name>
       <Value>
         <dds xmlns="">
-          <diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="MSDDS.Rectilinear" defaultlineroute="MSDDS.Rectilinear" version="7" nextobject="7" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="-1138" scrolltop="-1545" gridx="150" gridy="150" marginx="5000" marginy="5000" zoom="100" x="7620" y="14751" backcolor="16777215" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="0" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="0" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}">
+          <diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="MSDDS.Rectilinear" defaultlineroute="MSDDS.Rectilinear" version="7" nextobject="8" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="-1138" scrolltop="-1545" gridx="150" gridy="150" marginx="5000" marginy="5000" zoom="100" x="10530" y="16369" backcolor="16119285" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="0" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="0" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}">
             <font>
-              <ddsxmlobjectstreamwrapper binary="0100000090019e330100065461686f6d61" />
+              <ddsxmlobjectstreamwrapper binary="01000000900180380100065461686f6d61" />
             </font>
             <mouseicon>
               <ddsxmlobjectstreamwrapper binary="6c74000000000000" />
@@ -41,10 +41,10 @@
             </layoutobject>
             <shape groupshapeid="0" groupnode="0" />
           </ddscontrol>
-          <ddscontrol controlprogid="MSDDS.Polyline" left="1047" top="4700" logicalid="6" controlid="3" masterid="0" hint1="0" hint2="0" width="840" height="2776" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+          <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="1047" top="4700" logicalid="6" controlid="3" masterid="0" hint1="0" hint2="0" width="840" height="2776" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
             <control>
               <ddsxmlobj>
-                <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                <polyline endtypedst="6" endtypesrc="3" usercolor="1973790" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
               </ddsxmlobj>
             </control>
             <layoutobject>
@@ -132,11 +132,11 @@
   </Annotations>
   <LastProcessed>2026-03-10T11:49:01.136667Z</LastProcessed>
   <State>Processed</State>
-  <Source xsi:type="DataSourceViewBinding" dwd:design-time-name="0a3260dd-3fdc-4e55-a6c0-531a945996be">
+  <Source xsi:type="DataSourceViewBinding" dwd:design-time-name="ccbc4624-554b-4995-b254-add0ee532613">
     <DataSourceViewID>DW Sales</DataSourceViewID>
   </Source>
   <UnknownMember>Visible</UnknownMember>
-  <ErrorConfiguration dwd:design-time-name="fe89f023-45be-49c9-b9ce-4805f694b738">
+  <ErrorConfiguration dwd:design-time-name="0306b8cf-bb53-48d9-a13f-82a09a7280fc">
     <KeyNotFound>ReportAndStop</KeyNotFound>
     <NullKeyNotAllowed>ReportAndStop</NullKeyNotAllowed>
   </ErrorConfiguration>
@@ -145,65 +145,65 @@
   <Collation>Latin1_General_CI_AS</Collation>
   <UnknownMemberName>Unknown</UnknownMemberName>
   <Attributes>
-    <Attribute dwd:design-time-name="5ab62295-127e-4f28-a492-a94251ed5c7e">
+    <Attribute dwd:design-time-name="ef08f56c-20f1-4ec2-97a5-27e2b1f8791c">
       <ID>Customer No</ID>
       <Name>ShipTo</Name>
       <Usage>Key</Usage>
       <EstimatedCount>3447010</EstimatedCount>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="26453d90-6a2e-4ad7-b990-6403397c1241">
+        <KeyColumn dwd:design-time-name="8dd3d3b0-178e-418f-aa0f-8a680a8274e6">
           <DataType>WChar</DataType>
           <DataSize>6</DataSize>
           <NullProcessing>UnknownMember</NullProcessing>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="916daf6a-23bd-4c2e-a286-4881c053233c">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="f8ac3cb4-1bc0-4d2b-9c4b-ca994be34c3d">
             <TableID>dbo_DimShipTo</TableID>
             <ColumnID>CustomerNo</ColumnID>
           </Source>
         </KeyColumn>
-        <KeyColumn dwd:design-time-name="09d845f3-05d8-4bde-aa4a-f1ea35996d35">
+        <KeyColumn dwd:design-time-name="ba48ff00-d8e9-4484-ad5c-4c399d72ffb0">
           <DataType>WChar</DataType>
           <DataSize>10</DataSize>
           <NullProcessing>UnknownMember</NullProcessing>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="2d15ef74-4ed1-4714-b6c0-49365c572dd2">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="b82e98f6-a900-49d2-80f0-c48ce10ba84f">
             <TableID>dbo_DimShipTo</TableID>
             <ColumnID>ShipToNo</ColumnID>
           </Source>
         </KeyColumn>
       </KeyColumns>
-      <NameColumn dwd:design-time-name="5c5d3f0f-ee5a-40ad-802f-e0adf9f0a12b">
+      <NameColumn dwd:design-time-name="c8261a4f-650a-4306-807b-6a7b91f5027b">
         <DataType>WChar</DataType>
         <DataSize>71</DataSize>
-        <Source xsi:type="ColumnBinding" dwd:design-time-name="a0ece512-f633-4f04-9406-79dc03d829c6">
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="789a413b-ed88-4965-8a7e-eff203e6bea4">
           <TableID>dbo_DimShipTo</TableID>
           <ColumnID>ShipTo</ColumnID>
         </Source>
       </NameColumn>
       <AttributeRelationships>
-        <AttributeRelationship dwd:design-time-name="de7cbaef-9524-4252-aa8f-509f074da215">
+        <AttributeRelationship dwd:design-time-name="c60833d6-f0ab-4349-9db2-db2c91207bc6">
           <AttributeID>Ship To Address1</AttributeID>
           <Name>Ship To Address1</Name>
         </AttributeRelationship>
-        <AttributeRelationship dwd:design-time-name="0cd70111-cc80-47dc-8ac7-6b83cb4dd680">
+        <AttributeRelationship dwd:design-time-name="c1ab1918-9872-43c7-ae74-16c8f94868a9">
           <AttributeID>Territory Code</AttributeID>
           <Name>Territory Code</Name>
         </AttributeRelationship>
-        <AttributeRelationship dwd:design-time-name="26c48e31-cf99-4e30-8320-be7443e8847e">
+        <AttributeRelationship dwd:design-time-name="d25eb177-11f6-4ac7-859d-a7268a1549c6">
           <AttributeID>Ship To City</AttributeID>
           <Name>Ship To City</Name>
         </AttributeRelationship>
-        <AttributeRelationship dwd:design-time-name="3adcd0c1-988a-4f72-8857-48e5a5ac9500">
+        <AttributeRelationship dwd:design-time-name="1d36335c-a96d-41dd-9503-601111d24dc4">
           <AttributeID>Ship To State</AttributeID>
           <Name>Ship To State</Name>
         </AttributeRelationship>
-        <AttributeRelationship dwd:design-time-name="7df84a2a-77f5-4455-b8e0-5ec35d21fd22">
+        <AttributeRelationship dwd:design-time-name="42e6713f-1ea8-445e-bdea-4a6580739332">
           <AttributeID>Ship To Postal Code</AttributeID>
           <Name>Ship To Postal Code</Name>
         </AttributeRelationship>
-        <AttributeRelationship dwd:design-time-name="e43f45e8-01ce-4208-8bc3-70a251dbf47e">
+        <AttributeRelationship dwd:design-time-name="fa5557a8-52b4-4991-9090-c11899469d5c">
           <AttributeID>Dim Sold To - Customer No</AttributeID>
           <Name>SoldTo</Name>
         </AttributeRelationship>
-        <AttributeRelationship dwd:design-time-name="66a6f8c0-f383-479c-951a-251e215eb9d8">
+        <AttributeRelationship dwd:design-time-name="8c0cf261-e23e-453c-a52b-4741aeaa79eb">
           <AttributeID>Customer No 1</AttributeID>
           <Name>SoldTo ID</Name>
         </AttributeRelationship>
@@ -211,23 +211,23 @@
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
-    <Attribute dwd:design-time-name="4dc39dee-1abd-4056-aaa8-ddb481858087">
+    <Attribute dwd:design-time-name="a0f123cf-b70f-4616-aa08-732fa6d005ca">
       <ID>Ship To Address1</ID>
       <Name>ShipTo Address1</Name>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="3c25d5bd-4b14-45bd-86b2-92e468f584e7">
+        <KeyColumn dwd:design-time-name="915a3213-6e22-4404-8f5e-cb6aea535f03">
           <DataType>WChar</DataType>
-          <DataSize>60</DataSize>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="ee80c46e-5e2a-4100-be0b-725184823ae2">
+          <DataSize>255</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="e6924f1f-e22e-41ed-a8eb-df4b0d6d2540">
             <TableID>dbo_DimShipTo</TableID>
             <ColumnID>ShipToAddress1</ColumnID>
           </Source>
         </KeyColumn>
       </KeyColumns>
-      <NameColumn dwd:design-time-name="eae31e72-47ea-45a8-af6e-7ee144019ddf">
+      <NameColumn dwd:design-time-name="016c9140-6ff6-4320-befd-b2e3eb3dbdd8">
         <DataType>WChar</DataType>
         <DataSize>60</DataSize>
-        <Source xsi:type="ColumnBinding" dwd:design-time-name="60b1ab23-aee2-4d80-ad74-45b9dcfd6d1d">
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="f7ea6039-0989-4d31-a5e0-8247b62f797e">
           <TableID>dbo_DimShipTo</TableID>
           <ColumnID>ShipToAddress1</ColumnID>
         </Source>
@@ -236,23 +236,23 @@
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
-    <Attribute dwd:design-time-name="f263b05b-b683-4083-ab95-1299035ab7a0">
+    <Attribute dwd:design-time-name="832a11d3-1c20-47b2-86e9-426937dc4c9c">
       <ID>Territory Code</ID>
       <Name>Territory Code</Name>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="d1e8f520-94ff-4273-b36a-d8b51a0e00c6">
+        <KeyColumn dwd:design-time-name="2fc772fd-cacb-43ff-8d70-f35baa9d1744">
           <DataType>WChar</DataType>
           <DataSize>3</DataSize>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="d0dd9bf6-a793-405d-a462-65325848ee87">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="9f7e44a1-fa72-4661-88e6-b9a8b7a19003">
             <TableID>dbo_DimShipTo</TableID>
             <ColumnID>TerritoryCode</ColumnID>
           </Source>
         </KeyColumn>
       </KeyColumns>
-      <NameColumn dwd:design-time-name="5601ae96-94c0-432b-bf61-a870b61e13e1">
+      <NameColumn dwd:design-time-name="6b5dab40-2b79-41ea-9fa4-fe6cd899882d">
         <DataType>WChar</DataType>
         <DataSize>3</DataSize>
-        <Source xsi:type="ColumnBinding" dwd:design-time-name="907ac8f8-1f42-4ecc-8fed-779e75c551a6">
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="dd498d17-983e-4026-92e7-e18080c0c47e">
           <TableID>dbo_DimShipTo</TableID>
           <ColumnID>TerritoryCode</ColumnID>
         </Source>
@@ -261,23 +261,23 @@
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
-    <Attribute dwd:design-time-name="368f63d7-1a7c-4ea4-9c38-21457bfb8f9f">
+    <Attribute dwd:design-time-name="cc9c78a6-3f04-44bd-995e-f5a204100426">
       <ID>Ship To City</ID>
       <Name>ShipTo City</Name>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="ec21fb28-094b-430e-b4ae-2c81bd6a8d9a">
+        <KeyColumn dwd:design-time-name="08e0d2a5-57d8-432e-963b-19a54e600f58">
           <DataType>WChar</DataType>
           <DataSize>60</DataSize>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="934b0ead-e7b9-4eeb-a068-111d95f318a1">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="6683b71f-04fc-4fce-9da8-533913726a1a">
             <TableID>dbo_DimShipTo</TableID>
             <ColumnID>ShipToCity</ColumnID>
           </Source>
         </KeyColumn>
       </KeyColumns>
-      <NameColumn dwd:design-time-name="4a0f843f-3a35-465a-be38-0ac5781f002c">
+      <NameColumn dwd:design-time-name="31c58c06-c7d2-45ec-8abf-b2dbcd76e69b">
         <DataType>WChar</DataType>
         <DataSize>60</DataSize>
-        <Source xsi:type="ColumnBinding" dwd:design-time-name="c3121a17-1eaf-4784-83d0-98954fae8e1b">
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="da48ea4f-4837-412a-be9f-4640b039d370">
           <TableID>dbo_DimShipTo</TableID>
           <ColumnID>ShipToCity</ColumnID>
         </Source>
@@ -286,23 +286,23 @@
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
-    <Attribute dwd:design-time-name="8d853035-f0bc-40dc-a7fd-1c601f2d13e1">
+    <Attribute dwd:design-time-name="d12560e6-90c1-47a2-81cb-55c74221cd32">
       <ID>Ship To State</ID>
       <Name>ShipTo State</Name>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="804ddde2-c0da-4a19-8cfa-4dbcbaee2979">
+        <KeyColumn dwd:design-time-name="d9c170d3-e368-4e09-85a1-1571f6f9914e">
           <DataType>WChar</DataType>
           <DataSize>5</DataSize>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="bdd3f2cc-b55f-4ae8-a53f-e8ca3a472f55">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="2aa5e7f8-8666-4c9c-8fff-d7c2e1d5d371">
             <TableID>dbo_DimShipTo</TableID>
             <ColumnID>ShipToState</ColumnID>
           </Source>
         </KeyColumn>
       </KeyColumns>
-      <NameColumn dwd:design-time-name="a4b90364-6607-4f1e-89ec-e21b2c8a24c8">
+      <NameColumn dwd:design-time-name="4f28f056-6d52-4027-b6e8-82bce210e56a">
         <DataType>WChar</DataType>
         <DataSize>5</DataSize>
-        <Source xsi:type="ColumnBinding" dwd:design-time-name="e56c21e7-fb7d-4aa5-bb8d-08f139a15309">
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="714bf4b5-c617-4a3e-99c5-b74eb07dfe7a">
           <TableID>dbo_DimShipTo</TableID>
           <ColumnID>ShipToState</ColumnID>
         </Source>
@@ -311,23 +311,23 @@
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
-    <Attribute dwd:design-time-name="f719e20c-cf4f-4b0c-a114-da4b73a51e26">
+    <Attribute dwd:design-time-name="5e7c2e4c-293e-4579-ba05-4d6d9057c25a">
       <ID>Ship To Postal Code</ID>
       <Name>ShipTo Postal Code</Name>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="f473b936-d729-40b2-a922-cd07e8039d83">
+        <KeyColumn dwd:design-time-name="69651c7d-21c6-4bb3-b185-23bc5c24b383">
           <DataType>WChar</DataType>
           <DataSize>10</DataSize>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="50be8e18-fe67-4b00-b1e4-5023f2aa9689">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="e6680666-0821-43b7-89b8-b0f6619cd927">
             <TableID>dbo_DimShipTo</TableID>
             <ColumnID>ShipToPostalCode</ColumnID>
           </Source>
         </KeyColumn>
       </KeyColumns>
-      <NameColumn dwd:design-time-name="402ae946-dd9f-44aa-8612-a8b54eaf237b">
+      <NameColumn dwd:design-time-name="def1187c-71ee-4784-a08d-d4de966edd38">
         <DataType>WChar</DataType>
         <DataSize>10</DataSize>
-        <Source xsi:type="ColumnBinding" dwd:design-time-name="96a0f91c-b762-4e6a-8a60-96f2f363a4c4">
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="3661cccf-1232-47c3-bb17-8c89b874e0c0">
           <TableID>dbo_DimShipTo</TableID>
           <ColumnID>ShipToPostalCode</ColumnID>
         </Source>
@@ -336,50 +336,50 @@
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
-    <Attribute dwd:design-time-name="6c55517c-c08d-4117-b47b-07cb5be381e3">
+    <Attribute dwd:design-time-name="c88124e3-5a00-4488-bb59-9514f10b11ff">
       <ID>Dim Sold To - Customer No</ID>
       <Name>SoldTo</Name>
       <EstimatedCount>3210</EstimatedCount>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="36176efd-2912-4fe0-a440-1ab309af1e20">
+        <KeyColumn dwd:design-time-name="69e3e565-1fb3-4787-9d04-7263be267193">
           <DataType>WChar</DataType>
           <DataSize>6</DataSize>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="bae0ec0a-c3bb-4960-bb46-a22dd21c49bd">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="3bc14cde-2072-441f-8ed4-e98caf330e3b">
             <TableID>dbo_DimSoldTo</TableID>
             <ColumnID>CustomerNo</ColumnID>
           </Source>
         </KeyColumn>
       </KeyColumns>
-      <NameColumn dwd:design-time-name="7ab531be-66fd-454c-a16d-1c7538a83246">
+      <NameColumn dwd:design-time-name="a294f81b-c566-4971-9cf1-6526ef7523ba">
         <DataType>WChar</DataType>
         <DataSize>67</DataSize>
-        <Source xsi:type="ColumnBinding" dwd:design-time-name="e01461e0-4955-4e9d-a6d9-7c34ba1a916a">
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="0c6d47a0-8152-46f8-8e37-f722d5a7fb96">
           <TableID>dbo_DimSoldTo</TableID>
           <ColumnID>SoldTo</ColumnID>
         </Source>
       </NameColumn>
       <AttributeRelationships>
-        <AttributeRelationship dwd:design-time-name="8ca2b4e3-204c-4716-b07d-7a6d68a66b3f">
+        <AttributeRelationship dwd:design-time-name="9cb45e1a-a189-46d9-a166-0cf820356dc0">
           <AttributeID>Customer Address1</AttributeID>
           <Name>Customer Address1</Name>
         </AttributeRelationship>
-        <AttributeRelationship dwd:design-time-name="7942230c-076b-4701-aece-cb0f32487cf1">
+        <AttributeRelationship dwd:design-time-name="a148463b-eef0-41da-a1cd-7f13d806d800">
           <AttributeID>Customer City</AttributeID>
           <Name>Customer City</Name>
         </AttributeRelationship>
-        <AttributeRelationship dwd:design-time-name="9e84f734-7f98-4686-bdbd-c27e024052cb">
+        <AttributeRelationship dwd:design-time-name="13385f91-2b1e-4916-a433-40720c179f79">
           <AttributeID>Customer State</AttributeID>
           <Name>Customer State</Name>
         </AttributeRelationship>
-        <AttributeRelationship dwd:design-time-name="d71d9bee-29f8-4c6c-8154-b5eec4f40148">
+        <AttributeRelationship dwd:design-time-name="fc28c9d4-ebda-499d-97f7-53b8cbd13e9c">
           <AttributeID>Customer Postal Code</AttributeID>
           <Name>Customer Postal Code</Name>
         </AttributeRelationship>
-        <AttributeRelationship dwd:design-time-name="51cda0ff-e2bb-414f-a77d-7d60468ea7dc">
+        <AttributeRelationship dwd:design-time-name="dbdf843b-772b-4957-af0d-2327975413fb">
           <AttributeID>Customer Priority</AttributeID>
           <Name>Customer Priority</Name>
         </AttributeRelationship>
-        <AttributeRelationship dwd:design-time-name="3a6c7509-1957-4ba2-b274-298858fbcbbd">
+        <AttributeRelationship dwd:design-time-name="2ef8a1ed-57e2-4790-9d2d-cdb9bdc272e2">
           <AttributeID>Customer Name</AttributeID>
           <Name>SoldTo Name</Name>
         </AttributeRelationship>
@@ -388,23 +388,23 @@
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
-    <Attribute dwd:design-time-name="a97b6e66-5c98-46cc-b988-07950ac710df">
+    <Attribute dwd:design-time-name="3c6cf84d-22e4-4af9-b241-50861aca0e6d">
       <ID>Customer Address1</ID>
       <Name>SoldTo Address1</Name>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="fb16813b-1de3-4f0a-becd-77827317b693">
+        <KeyColumn dwd:design-time-name="0119a83e-3e5f-4a78-9ba4-745439ab4c08">
           <DataType>WChar</DataType>
           <DataSize>60</DataSize>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="7ed9f0b9-349d-454d-88a1-59d143db70d4">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="030d1b3d-9ea8-42a6-af94-9e0964224fd2">
             <TableID>dbo_DimSoldTo</TableID>
             <ColumnID>CustomerAddress1</ColumnID>
           </Source>
         </KeyColumn>
       </KeyColumns>
-      <NameColumn dwd:design-time-name="1611598e-4708-4811-a961-2177b39ae7cc">
+      <NameColumn dwd:design-time-name="091dd7b6-5f2b-40d3-994c-fe4d91564cc8">
         <DataType>WChar</DataType>
         <DataSize>60</DataSize>
-        <Source xsi:type="ColumnBinding" dwd:design-time-name="bd21574f-f7b6-46ab-a36e-d2eb835c199d">
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="46b39933-4d6e-4f6e-900b-0471ac9806ad">
           <TableID>dbo_DimSoldTo</TableID>
           <ColumnID>CustomerAddress1</ColumnID>
         </Source>
@@ -413,23 +413,23 @@
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
-    <Attribute dwd:design-time-name="7b476bf7-840c-445d-9bfa-4be8a321924b">
+    <Attribute dwd:design-time-name="7d8919e4-c349-461c-800b-9da7973e1392">
       <ID>Customer City</ID>
       <Name>SoldTo City</Name>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="8f47fd01-1baa-4378-a0df-865c2545fb7f">
+        <KeyColumn dwd:design-time-name="b511a60f-5b99-49b4-9c29-61bd2efa3b0a">
           <DataType>WChar</DataType>
           <DataSize>60</DataSize>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="b9b6d5c5-736c-4537-ad3a-4429fc9e52a5">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="058a9bd2-e9ee-470c-a0ce-08c628bc6b9c">
             <TableID>dbo_DimSoldTo</TableID>
             <ColumnID>CustomerCity</ColumnID>
           </Source>
         </KeyColumn>
       </KeyColumns>
-      <NameColumn dwd:design-time-name="c8e19a8d-432e-44fc-9c48-0620a0cb4c79">
+      <NameColumn dwd:design-time-name="f990aceb-b1f5-4bdb-92bb-b12d71a079c3">
         <DataType>WChar</DataType>
         <DataSize>60</DataSize>
-        <Source xsi:type="ColumnBinding" dwd:design-time-name="7412e85f-dda4-408b-8405-cf8e6b8b2afd">
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="e9d8431a-37aa-47da-a279-bb3de442749f">
           <TableID>dbo_DimSoldTo</TableID>
           <ColumnID>CustomerCity</ColumnID>
         </Source>
@@ -438,23 +438,23 @@
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
-    <Attribute dwd:design-time-name="155db679-a48c-42ab-bf6e-44b29da97ed6">
+    <Attribute dwd:design-time-name="c488cd3b-c1b9-4e94-b8b9-d92ccf249095">
       <ID>Customer State</ID>
       <Name>SoldTo State</Name>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="741172f3-9509-43d1-8b24-2dded63fb978">
+        <KeyColumn dwd:design-time-name="9fa4258e-7bd0-46c9-beb3-8d914823cedf">
           <DataType>WChar</DataType>
           <DataSize>5</DataSize>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="7404ee9a-dd05-4835-a904-d9d41b4e8a3e">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="4aacee0e-c6ff-4adf-bcaa-ae37204b75d2">
             <TableID>dbo_DimSoldTo</TableID>
             <ColumnID>CustomerState</ColumnID>
           </Source>
         </KeyColumn>
       </KeyColumns>
-      <NameColumn dwd:design-time-name="b05780cf-0e7b-473c-b16d-e8ce3dd1310b">
+      <NameColumn dwd:design-time-name="0c2b2c19-e3a7-4a25-bb8a-4ea16a9f4e70">
         <DataType>WChar</DataType>
         <DataSize>5</DataSize>
-        <Source xsi:type="ColumnBinding" dwd:design-time-name="93ce30f4-b8b5-4158-802c-44185b445b97">
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="e4689e45-e1ef-4489-a906-297c4ca4d4cc">
           <TableID>dbo_DimSoldTo</TableID>
           <ColumnID>CustomerState</ColumnID>
         </Source>
@@ -463,23 +463,23 @@
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
-    <Attribute dwd:design-time-name="3d805da9-21be-40c4-934a-eff3fd3fcd89">
+    <Attribute dwd:design-time-name="573292aa-7cc6-4d16-ab49-f3e8c2c26f53">
       <ID>Customer Postal Code</ID>
       <Name>SoldTo Postal Code</Name>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="998c2a7f-6b0f-45b8-a7d5-eff2896f5b53">
+        <KeyColumn dwd:design-time-name="605bb96b-aada-41c7-a2c6-18b2d1fa5a79">
           <DataType>WChar</DataType>
           <DataSize>10</DataSize>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="7c1b8367-8cb8-436d-9c99-6a902d221cec">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="79b33c33-2fe8-45bf-98f1-59348c858dc4">
             <TableID>dbo_DimSoldTo</TableID>
             <ColumnID>CustomerPostalCode</ColumnID>
           </Source>
         </KeyColumn>
       </KeyColumns>
-      <NameColumn dwd:design-time-name="f8dbe22c-c2c6-466d-8d88-ec93a05dd895">
+      <NameColumn dwd:design-time-name="614bd24c-75e8-41ce-9ce1-1c0a4e719d01">
         <DataType>WChar</DataType>
         <DataSize>10</DataSize>
-        <Source xsi:type="ColumnBinding" dwd:design-time-name="50bdec8e-e320-4878-88fe-034d1026a0fd">
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="8718e9e7-40cc-4b09-a82b-2d1589379b92">
           <TableID>dbo_DimSoldTo</TableID>
           <ColumnID>CustomerPostalCode</ColumnID>
         </Source>
@@ -488,21 +488,21 @@
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
-    <Attribute dwd:design-time-name="9484e49e-1904-478d-9870-714c506f7553">
+    <Attribute dwd:design-time-name="00d1781c-5593-4970-9b1b-de26cfdb7ccf">
       <ID>Customer Priority</ID>
       <Name>SoldTo Priority</Name>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="c7b05969-aed3-4c80-935f-12a744028516">
+        <KeyColumn dwd:design-time-name="4f4a2569-0a52-4cda-b862-8928c55e7f91">
           <DataType>Integer</DataType>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="b56b1d5b-c003-4558-8907-eadc5e3abc0b">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="7ff71eb0-06c4-4388-9773-e2f8fd3e0c31">
             <TableID>dbo_DimSoldTo</TableID>
             <ColumnID>CustomerPriority</ColumnID>
           </Source>
         </KeyColumn>
       </KeyColumns>
-      <NameColumn dwd:design-time-name="87fa2d90-0f2a-4f9c-9d72-371c88fc42dc">
+      <NameColumn dwd:design-time-name="903bc1e8-4b94-4d17-886c-9bb69e3b21b9">
         <DataType>WChar</DataType>
-        <Source xsi:type="ColumnBinding" dwd:design-time-name="3be05603-f786-4963-8a47-2e34c0048298">
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="28905746-21c2-4e71-b766-9ee48bf1e50c">
           <TableID>dbo_DimSoldTo</TableID>
           <ColumnID>CustomerPriority</ColumnID>
         </Source>
@@ -511,23 +511,23 @@
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
-    <Attribute dwd:design-time-name="658af32e-91ed-4ef5-8566-539b1c897d85">
+    <Attribute dwd:design-time-name="9726565b-50b9-4cde-a3fe-be7841372088">
       <ID>Customer No 1</ID>
       <Name>SoldTo ID</Name>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="4549909c-16d9-4fd7-a766-11ccee8ac60f">
+        <KeyColumn dwd:design-time-name="8befc841-a76a-4b40-bd95-9fe55fb5155d">
           <DataType>WChar</DataType>
           <DataSize>6</DataSize>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="bae0332f-a023-4fd4-8a58-fcaf6fd6b26a">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="fe8ac1fe-8732-4ee0-97b0-a9d9b6c515b7">
             <TableID>dbo_DimSoldTo</TableID>
             <ColumnID>CustomerNo</ColumnID>
           </Source>
         </KeyColumn>
       </KeyColumns>
-      <NameColumn dwd:design-time-name="1368ea77-63bd-42dd-8590-e0a2890d7fd4">
+      <NameColumn dwd:design-time-name="018ab850-f834-4a3e-95f4-2a0e0f82ee80">
         <DataType>WChar</DataType>
         <DataSize>6</DataSize>
-        <Source xsi:type="ColumnBinding" dwd:design-time-name="308bcf19-e39a-49b2-9831-d6d253bffab2">
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="89e02605-07cb-425f-b502-2415c20f566d">
           <TableID>dbo_DimSoldTo</TableID>
           <ColumnID>CustomerNo</ColumnID>
         </Source>
@@ -535,23 +535,23 @@
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
-    <Attribute dwd:design-time-name="ab3ac772-866d-4460-92a8-dd98edb7c2d2">
+    <Attribute dwd:design-time-name="4008a64b-7484-4d67-8688-02c6f9d212b7">
       <ID>Customer Name</ID>
       <Name>SoldTo Name</Name>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="8c430dc3-d8ba-4ce1-8971-beba6a5f5cf6">
+        <KeyColumn dwd:design-time-name="27b2df65-42dd-4982-ab4a-30bcfc78a18d">
           <DataType>WChar</DataType>
           <DataSize>60</DataSize>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="5d9908a4-a359-4b9d-9978-0b054c3bbb7d">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="fa18f031-d11b-4913-8fbf-bd69991223ca">
             <TableID>dbo_DimSoldTo</TableID>
             <ColumnID>CustomerName</ColumnID>
           </Source>
         </KeyColumn>
       </KeyColumns>
-      <NameColumn dwd:design-time-name="eedc002f-1f01-4f1b-94ce-76118a807f2f">
+      <NameColumn dwd:design-time-name="9d424335-5434-4d50-a76f-2378aa9924e4">
         <DataType>WChar</DataType>
         <DataSize>60</DataSize>
-        <Source xsi:type="ColumnBinding" dwd:design-time-name="abc62842-e71b-4b2d-932c-135234df5444">
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="0c558c63-b38e-4d9c-93bc-4403efcb7713">
           <TableID>dbo_DimSoldTo</TableID>
           <ColumnID>CustomerName</ColumnID>
         </Source>
@@ -561,16 +561,16 @@
     </Attribute>
   </Attributes>
   <Hierarchies>
-    <Hierarchy dwd:design-time-name="d1681cd1-cfce-449b-a3ac-934477c5369d">
+    <Hierarchy dwd:design-time-name="adeabb2c-b90f-4922-9622-3af0b06437dc">
       <ID>Hierarchy</ID>
       <Name>Customer</Name>
       <Levels>
-        <Level dwd:design-time-name="7ebef53b-3c48-4d6c-8e79-f585b05a5782">
+        <Level dwd:design-time-name="b847ad25-2b63-4ac3-99a6-3256b8dd93f8">
           <ID>SoldTo</ID>
           <Name>SoldTo</Name>
           <SourceAttributeID>Dim Sold To - Customer No</SourceAttributeID>
         </Level>
-        <Level dwd:design-time-name="38f13aef-f18b-4f0c-8df6-b4b7cb7630e3">
+        <Level dwd:design-time-name="5ad3ed9a-5648-4f39-8332-ed76d5556b8c">
           <ID>ShipTo</ID>
           <Name>ShipTo</Name>
           <SourceAttributeID>Customer No</SourceAttributeID>
@@ -578,12 +578,12 @@
       </Levels>
     </Hierarchy>
   </Hierarchies>
-  <ProactiveCaching dwd:design-time-name="971f37f7-e073-4118-a1c3-dde44d0fba64">
+  <ProactiveCaching dwd:design-time-name="85e4c8ff-dadc-4c16-9ddd-910e0e83aff3">
     <SilenceInterval>-PT1S</SilenceInterval>
     <Latency>-PT1S</Latency>
     <SilenceOverrideInterval>-PT1S</SilenceOverrideInterval>
     <ForceRebuildInterval>-PT1S</ForceRebuildInterval>
-    <Source xsi:type="ProactiveCachingInheritedBinding" dwd:design-time-name="127ae075-f20a-48c3-a342-5623bbb6ce39" />
+    <Source xsi:type="ProactiveCachingInheritedBinding" dwd:design-time-name="241854cf-94a3-428a-b940-7f2eb18f3596" />
   </ProactiveCaching>
   <ddl300:ProcessingState>Unprocessed</ddl300:ProcessingState>
 </Dimension>
